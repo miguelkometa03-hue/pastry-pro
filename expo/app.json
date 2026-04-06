@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Leche y Miel",
+    "slug": "4nwlv1q8lfeqlnesxvd9w",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "rork-app",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0D0D0D"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.rork.4nwlv1q8lfeqlnesxvd9w"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "app.rork.4nwlv1q8lfeqlnesxvd9w"
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png",
+      "name": "Leche y Miel",
+      "shortName": "LecheyMiel",
+      "description": "Herramienta profesional de formulación para panaderos y pasteleros",
+      "lang": "es",
+      "themeColor": "#0D0D0D",
+      "backgroundColor": "#0D0D0D",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/",
+      "scope": "/"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://lecheymielv1.netlify.app/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
