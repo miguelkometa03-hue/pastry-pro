@@ -33,6 +33,19 @@ export interface CalculatedIngredient {
   isLiquid: boolean;
 }
 
+// Parte líquida que aporta cada ingrediente (1 = todo)
+export function liquidFactor(name: string, isLiquid: boolean): number {
+  const n = name.toLowerCase();
+  if (n.includes("polvo") || n.includes("condensada")) return 0;
+  if (n.includes("leche")) return 0.9;
+  if (n.includes("huevo")) return 0.75;
+  if (n.includes("margarina") || n.includes("mantequilla")) return 0.4;
+  if (n.includes("yogur") || n.includes("suero")) return 0.85;
+  if (n.includes("levadura fresca")) return 0.9;
+  if (n.includes("aceite") || n.includes("jugo") || n.includes("sumo")) return 0.95;
+  return isLiquid || /\bagua\b/.test(n) ? 1 : 0;
+}
+
 export function calculateBakeryFormula(
   ingredients: FormulaIngredient[],
   targetPieces: number,
@@ -71,9 +84,7 @@ export function calculateBakeryFormula(
   });
 
   const actualTotal = calculated.reduce((sum, c) => sum + c.grams, 0);
-  const liquidGrams = calculated
-    .filter((c) => c.isLiquid)
-    .reduce((sum, c) => sum + c.grams, 0);
+  const liquidGrams = calculated.reduce((sum, c) => sum + c.grams * liquidFactor(c.name, c.isLiquid), 0);
   const flourGrams = calculated
     .filter((c) => c.isFlour)
     .reduce((sum, c) => sum + c.grams, 0);

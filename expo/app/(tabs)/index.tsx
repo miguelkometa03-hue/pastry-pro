@@ -63,7 +63,7 @@ import { ALL_FORMULAS, type PrebuiltFormula } from "@/mocks/formulas";
 
 // ── Utilidad: limpia input para solo permitir número decimal válido ──────────
 const sanitizeDecimal = (v: string) =>
-  v.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+  v.replace(/,/g, ".").replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
 
 // ── Tipo de modo de producción ────────────────────────────────────────────────
 type ProductionMode = "piezas" | "masa_total";
@@ -92,6 +92,11 @@ export default function CalculatorScreen() {
   const [productionMode, setProductionMode] = useState<ProductionMode>("piezas");
   const [totalMassInput, setTotalMassInput] = useState("2500");
 
+  // Texto que se está escribiendo en un campo numérico de ingrediente
+  const [typing, setTyping] = useState<{ key: string; text: string } | null>(null);
+  const [saveMessage, setSaveMessage] = useState("");
+  const loadedEditId = useRef<string | null>(null);
+
   const pulseAnim = useRef(new Animated.Value(1)).current;
 
   // ── Cálculo del peso/pieza efectivo ──────────────────────────────────────
@@ -111,48 +116,6 @@ export default function CalculatorScreen() {
     return base;
   }, [productionMode, piecesNum, totalMassNum, weightNum, bakingLossEnabled, area, bakingLossNum]);
    
-const calcularHidratacionReal = () => {
-  let gramosHarinaTotal = 0;
-  let liquidoEfectivoTotal = 0;
-
-  ingredients.forEach(ing => {
-    const nombre = ing.name.toLowerCase();
-    const gramos = ing.grams || 0;
-
-    if (ing.isFlour) {
-      gramosHarinaTotal += gramos;
-    }
-
-    // Coeficientes de absorción según el ingrediente
-    if (ing.isLiquid || nombre.includes("agua")) {
-      liquidoEfectivoTotal += gramos * 1.0;
-    } else if (nombre.includes("leche")) {
-      liquidoEfectivoTotal += gramos * 0.9;
-    } else if (nombre.includes("huevo")) {
-      liquidoEfectivoTotal += gramos * 0.75;
-    } else if (nombre.includes("margarina") || nombre.includes("mantequilla")) {
-      liquidoEfectivoTotal += gramos * 0.40;
-    } else if (nombre.includes("yogur") || nombre.includes("suero")) {
-      liquidoEfectivoTotal += gramos * 0.85;
-    } else if (nombre.includes("levadura") || nombre.includes("levadura fresca")) {
-      liquidoEfectivoTotal += gramos * 0.90;
-    } else if (nombre.includes("aceite")) {
-      liquidoEfectivoTotal += gramos * 0.95;
-    } else if (
-      nombre.includes("jugo") || 
-      nombre.includes("sumo de limon") || 
-      nombre.includes("agua de")
-    ) {
-      liquidoEfectivoTotal += gramos * 0.95;
-    }
-  });
-
-  if (gramosHarinaTotal === 0) return 0;
-  return ((liquidoEfectivoTotal / gramosHarinaTotal) * 100).toFixed(1);
-};
-
-const hidratacionReal = calcularHidratacionReal();
-
   const result = useMemo(() => {
     return calculateFormula(area, ingredients, piecesNum, rawWeightPerPiece);
   }, [area, ingredients, piecesNum, rawWeightPerPiece]);
@@ -182,7 +145,8 @@ const hidratacionReal = calcularHidratacionReal();
   }, [setLabDraft]);
 
   useEffect(() => {
-    if (params.editId && params.editId !== editingFormulaId) {
+    if (params.editId && params.editId !== loadedEditId.current) {
+      loadedEditId.current = params.editId;
       const formula = formulas.find((f) => f.id === params.editId);
       if (formula) {
         loadFormulaForEdit(formula);
@@ -300,29 +264,18 @@ const hidratacionReal = calcularHidratacionReal();
     []
   );
 
-  const handleGramsInput = useCallback(
-    (id: string, gramsStr: string) => {
-      const gramsVal = parseFloat(gramsStr) || 0;
-      setIngredients((prev) => {
-        const updated = prev.map((ing) =>
-          ing.id === id ? { ...ing, grams: gramsVal, inputMode: "grams" as const } : ing
-        );
-        return recalcPercentagesFromGrams(updated, area);
-      });
-    },
-    [area]
-  );
-
-  const handleToggleInputMode = useCallback((id: string) => {
-    void impactAsync("Light");
-    setIngredients((prev) =>
-      prev.map((ing) =>
-        ing.id === id
-          ? { ...ing, inputMode: ing.inputMode === "percentage" ? "grams" : "percentage" }
-          : ing
-      )
-    );
-  }, []);
+  // Al escribir los gramos de un ingrediente se escala toda la fórmula
+  const handleGramsInput = (id: string, text: string) => {
+    const wanted = parseFloat(text) || 0;
+    const current = result.ingredients.find((i) => i.id === id)?.grams ?? 0;
+    if (wanted <= 0 || current <= 0) return;
+    const factor = wanted / current;
+    if (productionMode === "piezas") {
+      setWeightPerPiece(String(Math.round(weightNum * factor * 1000) / 1000));
+    } else {
+      setTotalMassInput(String(Math.round(totalMassNum * factor * 1000) / 1000));
+    }
+  };
 
   const handleToggleFlour = useCallback((id: string) => {
     void impactAsync("Light");
@@ -366,6 +319,7 @@ const hidratacionReal = calcularHidratacionReal();
   );
 
   const handleReset = useCallback(() => {
+    setSaveMessage("");
     void impactAsync("Medium");
     setFormulaName("");
     setEditingFormulaId(null);
@@ -389,6 +343,7 @@ const hidratacionReal = calcularHidratacionReal();
 
   const handleSave = useCallback(() => {
     if (!formulaName.trim()) {
+      setSaveMessage("Escribe un nombre para la fórmula (arriba) y vuelve a guardar.");
       showAlert("Nombre requerido", "Ingresa un nombre para tu fórmula");
       return;
     }
@@ -450,13 +405,13 @@ const hidratacionReal = calcularHidratacionReal();
         updatedAt: new Date().toISOString(),
       };
       addFormula(saved);
+      setEditingFormulaId(saved.id);
       void notificationAsync("Success");
       showAlert("Guardada", `"${formulaName}" guardada en tus fórmulas`);
     }
 
-    setLabDraft(null);
-    handleReset();
-  }, [formulaName, ingredients, result, area, steps, piecesNum, weightNum, addFormula, updateFormula, editingFormulaId, handleReset, setLabDraft]);
+    setSaveMessage(`✓ "${formulaName.trim()}" guardada. Está en la pestaña Fórmulas.`);
+  }, [formulaName, ingredients, result, area, steps, piecesNum, weightNum, addFormula, updateFormula, editingFormulaId]);
 
   const handleLoadTemplate = useCallback((template: PrebuiltFormula) => {
     void impactAsync("Medium");
@@ -637,7 +592,10 @@ const hidratacionReal = calcularHidratacionReal();
               placeholder="Nombre de la fórmula..."
               placeholderTextColor={Colors.light.textMuted}
               value={formulaName}
-              onChangeText={setFormulaName}
+              onChangeText={(v) => {
+                setFormulaName(v);
+                setSaveMessage("");
+              }}
               testID="formula-name-input"
             />
           </View>
@@ -674,40 +632,44 @@ const hidratacionReal = calcularHidratacionReal();
                 </View>
                 <View style={styles.ingFields}>
                 <View style={styles.ingField}>
-                <Text style={styles.ingColHeader}>{ing.inputMode === "grams" ? "Gramos" : "Porcentaje"}</Text>
-                <View style={styles.dualInputWrap}>
-                  {/* FIX #3: inputMode="decimal" para web */}
-                  <TextInput
-                    style={styles.ingNumInput}
-                    value={
-                      ing.inputMode === "grams"
-                        ? (ing.grams > 0 ? formatDecimal(ing.grams) : "")
-                        : formatDecimal(ing.percentage)
-                    }
-                    onChangeText={(v) => {
-                      const clean = sanitizeDecimal(v);
-                      if (ing.inputMode === "grams") {
-                        handleGramsInput(ing.id, clean);
-                      } else {
-                        handleUpdateIngredient(ing.id, "percentage", clean);
-                      }
-                    }}
-                    placeholder="0"
-                    placeholderTextColor={Colors.light.textMuted}
-                    keyboardType="decimal-pad"
-                    inputMode="decimal"
-                  />
-                  <TouchableOpacity
-                    style={styles.modeToggle}
-                    onPress={() => handleToggleInputMode(ing.id)}
-                    hitSlop={4}
-                  >
-                    <Text style={[styles.modeToggleText, { fontSize: 14, color: Colors.light.primary, fontWeight: '800' }]}>
-                    {ing.inputMode === "grams" ? " g" : " %"}
-                  </Text>
-
-                  </TouchableOpacity>
+                <Text style={styles.ingColHeader}>%</Text>
+                <TextInput
+                  style={[styles.ingNumInput, styles.costInput]}
+                  value={typing?.key === `p${ing.id}` ? typing.text : formatDecimal(ing.percentage)}
+                  onChangeText={(v) => {
+                    const clean = sanitizeDecimal(v);
+                    setTyping({ key: `p${ing.id}`, text: clean });
+                    handleUpdateIngredient(ing.id, "percentage", clean);
+                  }}
+                  onBlur={() => setTyping(null)}
+                  selectTextOnFocus
+                  placeholder="0"
+                  placeholderTextColor={Colors.light.textMuted}
+                  keyboardType="decimal-pad"
+                  inputMode="decimal"
+                />
                 </View>
+                <View style={styles.ingField}>
+                <Text style={styles.ingColHeader}>Gramos</Text>
+                <TextInput
+                  style={[styles.ingNumInput, styles.costInput]}
+                  value={
+                    typing?.key === `g${ing.id}`
+                      ? typing.text
+                      : formatDecimal(result.ingredients.find((i) => i.id === ing.id)?.grams ?? 0)
+                  }
+                  onChangeText={(v) => {
+                    const clean = sanitizeDecimal(v);
+                    setTyping({ key: `g${ing.id}`, text: clean });
+                    handleGramsInput(ing.id, clean);
+                  }}
+                  onBlur={() => setTyping(null)}
+                  selectTextOnFocus
+                  placeholder="0"
+                  placeholderTextColor={Colors.light.textMuted}
+                  keyboardType="decimal-pad"
+                  inputMode="decimal"
+                />
                 </View>
                 <View style={styles.ingTypeCol}>
                 <Text style={styles.ingColHeader}>Tipo</Text>
@@ -749,10 +711,13 @@ const hidratacionReal = calcularHidratacionReal();
                 <Text style={styles.ingColHeader}>{currencyLabel}</Text>
                 <TextInput
                   style={[styles.ingNumInput, styles.costInput]}
-                  value={ing.costPerKg > 0 ? formatDecimal(ing.costPerKg) : ""}
-                  onChangeText={(v) =>
-                    handleUpdateIngredient(ing.id, "costPerKg", sanitizeDecimal(v))
-                  }
+                  value={typing?.key === `c${ing.id}` ? typing.text : formatDecimal(ing.costPerKg)}
+                  onChangeText={(v) => {
+                    const clean = sanitizeDecimal(v);
+                    setTyping({ key: `c${ing.id}`, text: clean });
+                    handleUpdateIngredient(ing.id, "costPerKg", clean);
+                  }}
+                  onBlur={() => setTyping(null)}
                   placeholder="0"
                   placeholderTextColor={Colors.light.textMuted}
                   keyboardType="decimal-pad"
@@ -775,7 +740,7 @@ const hidratacionReal = calcularHidratacionReal();
             {area === "panaderia" && (
               <Text style={styles.typeHint}>
                 Toca tipo: H = Harina, L = Líquido. Mantén presionado → Líquido.{"\n"}
-                Toca % / g para cambiar modo de entrada.
+                Escribe los gramos de un ingrediente para escalar la fórmula.
               </Text>
             )}
           </View>
@@ -945,7 +910,7 @@ const hidratacionReal = calcularHidratacionReal();
                 {area === "panaderia" && (
                   <View style={styles.statBox}>
                   <Droplets size={18} color={Colors.light.water} />
-                  <Text style={styles.statValue}>{hidratacionReal}%</Text>
+                  <Text style={styles.statValue}>{result.hydration.toFixed(1)}%</Text>
                   <Text style={styles.statLabel}>Hidratación Real</Text>
                 </View>
 
@@ -1182,14 +1147,9 @@ const hidratacionReal = calcularHidratacionReal();
           )}
 
           <TouchableOpacity
-            style={[
-              styles.saveButton,
-              (!formulaName.trim() || result.totalWeight <= 0) &&
-                styles.saveButtonDisabled,
-            ]}
+            style={styles.saveButton}
             onPress={handleSave}
             activeOpacity={0.8}
-            disabled={!formulaName.trim() || result.totalWeight <= 0}
             testID="save-formula-button"
           >
             <Save size={18} color={Colors.light.textInverse} />
@@ -1197,6 +1157,7 @@ const hidratacionReal = calcularHidratacionReal();
               {editingFormulaId ? "Actualizar fórmula" : "Guardar fórmula"}
             </Text>
           </TouchableOpacity>
+          {saveMessage ? <Text style={styles.saveMessage}>{saveMessage}</Text> : null}
 
           <View style={{ height: 40 }} />
         </ScrollView>
@@ -1261,6 +1222,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.light.border,
     alignItems: "center",
     justifyContent: "center",
+  },
+  saveMessage: {
+    marginTop: 8,
+    textAlign: "center",
+    fontSize: 14,
+    color: Colors.light.text,
   },
   scrollContent: {
     paddingHorizontal: 16,
