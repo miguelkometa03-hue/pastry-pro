@@ -221,7 +221,7 @@ export default function ClubScreen() {
               activeOpacity={0.7}
             >
               <Globe size={16} color={Colors.light.primary} />
-              <Text style={styles.quickLinkText}>Fórmulas públicas</Text>
+              <Text style={styles.quickLinkText}>Biblioteca de recetas</Text>
               <ChevronRight size={14} color={Colors.light.textMuted} />
             </TouchableOpacity>
             <TouchableOpacity

@@ -9,10 +9,12 @@ export async function reviewWithAi(key: string, model: string, prompt: string, i
     body: JSON.stringify({ contents: [{ parts }] }),
   });
   if (!response.ok) {
-    if (response.status === 429) throw new Error("Llegaste al límite de consultas. Espera un rato.");
-    if (response.status === 404) throw new Error("Ese modelo ya no existe. Cambia el nombre del modelo.");
-    if ([400, 401, 403].includes(response.status)) throw new Error("Google rechazó la consulta. Revisa la clave.");
-    throw new Error(`El servicio respondió con error ${response.status}.`);
+    const detail: string = await response.json().then((d) => d?.error?.message ?? "").catch(() => "");
+    const extra = detail ? `\n\nGoogle dice: ${detail.slice(0, 200)}` : "";
+    if (response.status === 429) throw new Error("Llegaste al límite de consultas. Espera un rato." + extra);
+    if (response.status === 404) throw new Error("Ese modelo ya no existe. Cambia el nombre del modelo." + extra);
+    if ([400, 401, 403].includes(response.status)) throw new Error("Google rechazó la consulta. Revisa la clave." + extra);
+    throw new Error(`El servicio respondió con error ${response.status}.` + extra);
   }
   const data = await response.json();
   const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();

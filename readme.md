@@ -28,6 +28,10 @@ Calculadora de formulación para panadería y pastelería: porcentaje panadero, 
 
 La imagen muestra una respuesta de prueba. Para usarla necesitas tu propia clave de Gemini.
 
+## Biblioteca de recetas
+
+La app trae recetas públicas que se pueden guardar en tus fórmulas. Las recetas que envían los usuarios llegan como *issues*; para aprobar una, pega su bloque JSON dentro de la lista en `expo/public/biblioteca.json` y sube el cambio a `main`.
+
 ## Planes
 
 | Básico (gratis) | Pro (prueba gratis por ahora) |

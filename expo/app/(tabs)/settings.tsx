@@ -240,7 +240,7 @@ export default function SettingsScreen() {
             </View>
             <View style={styles.toolInfo}>
               <Text style={styles.toolTitle}>Fórmulas de la comunidad</Text>
-              <Text style={styles.toolDesc}>Descubre y descarga recetas públicas</Text>
+              <Text style={styles.toolDesc}>Recetas para guardar y publicar las tuyas</Text>
             </View>
             <ChevronRight size={16} color={Colors.light.textMuted} />
           </TouchableOpacity>

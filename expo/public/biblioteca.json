@@ -1,0 +1,1247 @@
+[
+ {
+  "id": "red-velvet",
+  "name": "Torta Red Velvet",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Estados Unidos",
+  "category": "Tortas",
+  "servings": 12,
+  "info": "Horno 175 °C · 25-32 min · 2 moldes de 20 cm",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "280 g harina común",
+    "name": "Harina común",
+    "grams": 280
+   },
+   {
+    "shown": "300 g azúcar",
+    "name": "Azúcar",
+    "grams": 300
+   },
+   {
+    "shown": "115 g mantequilla sin sal",
+    "name": "Mantequilla sin sal",
+    "grams": 115
+   },
+   {
+    "shown": "2 huevos grandes",
+    "name": "Huevos",
+    "grams": 100
+   },
+   {
+    "shown": "240 ml suero de leche",
+    "name": "Suero de leche",
+    "grams": 240
+   },
+   {
+    "shown": "60 ml aceite neutro",
+    "name": "Aceite neutro",
+    "grams": 60
+   },
+   {
+    "shown": "12 g cacao en polvo",
+    "name": "Cacao en polvo",
+    "grams": 12
+   },
+   {
+    "shown": "10-15 g colorante rojo en gel",
+    "name": "Colorante rojo en gel",
+    "grams": 12
+   },
+   {
+    "shown": "5 ml vinagre blanco",
+    "name": "Vinagre blanco",
+    "grams": 5
+   },
+   {
+    "shown": "5 g bicarbonato",
+    "name": "Bicarbonato de sodio",
+    "grams": 5
+   },
+   {
+    "shown": "10 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 10
+   },
+   {
+    "shown": "Pizca de sal",
+    "name": "Sal",
+    "grams": 2
+   },
+   {
+    "shown": "400 g queso crema frío (glaseado)",
+    "name": "Queso crema",
+    "grams": 400
+   },
+   {
+    "shown": "100 g mantequilla (glaseado)",
+    "name": "Mantequilla para glaseado",
+    "grams": 100
+   },
+   {
+    "shown": "180 g azúcar glas (glaseado)",
+    "name": "Azúcar glas",
+    "grams": 180
+   }
+  ],
+  "steps": [
+   "Precalentar el horno y preparar los moldes con grasa y papel.",
+   "Unir harina, cacao y sal. Aparte, cremar mantequilla con azúcar y sumar los huevos uno a uno.",
+   "Juntar suero, aceite, colorante, vinagre y vainilla.",
+   "Alternar secos y líquidos sobre la crema, sin batir de más.",
+   "Sumar el bicarbonato al final, repartir y hornear hasta que un palillo salga limpio. Enfriar del todo.",
+   "Glaseado: batir queso y mantequilla, añadir azúcar glas y un poco de vainilla.",
+   "Armar, cubrir y refrigerar antes de cortar."
+  ],
+  "tips": [
+   "El colorante en gel no altera la textura.",
+   "Debe saber apenas a cacao."
+  ],
+  "eggFree": "En vez de huevo: 120 g de yogur espeso y 30 ml menos de suero."
+ },
+ {
+  "id": "crema-caramelo",
+  "name": "Crema de Caramelo",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Francia",
+  "category": "Cremas y flanes",
+  "servings": 4,
+  "info": "Horno 150 °C · 35-45 min a baño maría",
+  "allergens": [
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "500 ml leche entera",
+    "name": "Leche entera",
+    "grams": 500
+   },
+   {
+    "shown": "3 huevos grandes",
+    "name": "Huevos",
+    "grams": 150
+   },
+   {
+    "shown": "40 g azúcar (crema)",
+    "name": "Azúcar",
+    "grams": 40
+   },
+   {
+    "shown": "80 g azúcar (caramelo)",
+    "name": "Azúcar para caramelo",
+    "grams": 80
+   },
+   {
+    "shown": "20 ml agua (caramelo)",
+    "name": "Agua",
+    "grams": 20
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "Pizca de sal",
+    "name": "Sal",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Hacer un caramelo ámbar con azúcar y agua y cubrir el fondo de 4 moldes.",
+   "Calentar la leche con la vainilla sin hervir.",
+   "Mezclar huevos, azúcar y sal sin levantar espuma.",
+   "Verter la leche tibia poco a poco y colar.",
+   "Llenar los moldes y hornear a baño maría hasta que el centro tiemble apenas.",
+   "Enfriar, refrigerar 4 horas y desmoldar."
+  ],
+  "tips": [
+   "No revolver el caramelo mientras se cocina."
+  ],
+  "eggFree": "En vez de huevo: 25 g de polvo para natillas y 12 g de maicena."
+ },
+ {
+  "id": "pay-lima",
+  "name": "Pay de Lima",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Estados Unidos (Florida)",
+  "category": "Pays y tartas",
+  "servings": 8,
+  "info": "Horno 175 °C · molde de 23 cm",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "180 g galletas molidas",
+    "name": "Galletas molidas",
+    "grams": 180
+   },
+   {
+    "shown": "75 g mantequilla derretida",
+    "name": "Mantequilla sin sal",
+    "grams": 75
+   },
+   {
+    "shown": "397 g leche condensada",
+    "name": "Leche condensada",
+    "grams": 397
+   },
+   {
+    "shown": "4 yemas",
+    "name": "Yemas",
+    "grams": 72
+   },
+   {
+    "shown": "120 ml jugo de lima",
+    "name": "Jugo de lima",
+    "grams": 120
+   },
+   {
+    "shown": "5 g ralladura de lima",
+    "name": "Ralladura de lima",
+    "grams": 5
+   },
+   {
+    "shown": "150 g crema batida",
+    "name": "Crema batida",
+    "grams": 150
+   }
+  ],
+  "steps": [
+   "Mezclar galleta y mantequilla, forrar el molde y hornear 8-10 minutos.",
+   "Batir leche condensada, yemas y ralladura hasta espesar un poco.",
+   "Incorporar el jugo sin batir de más.",
+   "Rellenar y hornear 15-18 minutos, con el centro aún tembloroso.",
+   "Enfriar y refrigerar 4 horas. Decorar con crema y ralladura."
+  ],
+  "tips": [
+   "La lima key da más aroma.",
+   "Cortar con cuchillo caliente y seco."
+  ],
+  "eggFree": "En vez de yemas: 20 g de maicena batida con 45 ml de leche."
+ },
+ {
+  "id": "pay-limon",
+  "name": "Pay de Limón con Merengue",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Estados Unidos",
+  "category": "Pays y tartas",
+  "servings": 8,
+  "info": "Merengue 180 °C · 8-12 min",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "1 base de masa quebrada precocida de 23 cm",
+    "name": "Base de masa quebrada",
+    "grams": 250
+   },
+   {
+    "shown": "250 g azúcar",
+    "name": "Azúcar",
+    "grams": 250
+   },
+   {
+    "shown": "45 g maicena",
+    "name": "Maicena",
+    "grams": 45
+   },
+   {
+    "shown": "350 ml agua",
+    "name": "Agua",
+    "grams": 350
+   },
+   {
+    "shown": "120 ml jugo de limón",
+    "name": "Jugo de limón",
+    "grams": 120
+   },
+   {
+    "shown": "8 g ralladura de limón",
+    "name": "Ralladura de limón",
+    "grams": 8
+   },
+   {
+    "shown": "3 yemas",
+    "name": "Yemas",
+    "grams": 54
+   },
+   {
+    "shown": "45 g mantequilla",
+    "name": "Mantequilla",
+    "grams": 45
+   },
+   {
+    "shown": "3 claras",
+    "name": "Claras",
+    "grams": 99
+   },
+   {
+    "shown": "120 g azúcar (merengue)",
+    "name": "Azúcar para merengue",
+    "grams": 120
+   },
+   {
+    "shown": "1 g cremor tártaro",
+    "name": "Cremor tártaro",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Dorar bien la base y dejar enfriar.",
+   "Mezclar azúcar y maicena, añadir el agua y cocinar hasta que hierva y espese.",
+   "Templar las yemas con parte de la mezcla, devolver y cocinar 1 minuto.",
+   "Fuera del fuego sumar mantequilla, jugo y ralladura. Verter en la base.",
+   "Montar claras con cremor y añadir el azúcar hasta picos firmes.",
+   "Cubrir sellando hasta el borde y dorar en el horno.",
+   "Enfriar por completo antes de cortar. Refrigerar."
+  ],
+  "tips": [
+   "El merengue va sobre el relleno caliente."
+  ],
+  "eggFree": "Sin yemas: subir la maicena a 60 g. Merengue con 120 ml de aquafaba."
+ },
+ {
+  "id": "bananas-foster",
+  "name": "Bananas Foster",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Estados Unidos (Nueva Orleans)",
+  "category": "Postres al momento",
+  "servings": 4,
+  "info": "Sartén a fuego medio",
+  "allergens": [
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "4 plátanos firmes maduros",
+    "name": "Plátano",
+    "grams": 480
+   },
+   {
+    "shown": "60 g mantequilla",
+    "name": "Mantequilla sin sal",
+    "grams": 60
+   },
+   {
+    "shown": "100 g azúcar moreno",
+    "name": "Azúcar moreno",
+    "grams": 100
+   },
+   {
+    "shown": "2 g canela",
+    "name": "Canela",
+    "grams": 2
+   },
+   {
+    "shown": "30 ml licor de plátano (opcional)",
+    "name": "Licor de plátano",
+    "grams": 30
+   },
+   {
+    "shown": "60 ml ron oscuro",
+    "name": "Ron oscuro",
+    "grams": 60
+   },
+   {
+    "shown": "5 ml jugo de limón",
+    "name": "Jugo de limón",
+    "grams": 5
+   },
+   {
+    "shown": "400 g helado de vainilla",
+    "name": "Helado de vainilla",
+    "grams": 400
+   }
+  ],
+  "steps": [
+   "Derretir la mantequilla con azúcar y canela.",
+   "Dorar los plátanos partidos a lo largo 1-2 minutos y voltear con cuidado.",
+   "Añadir licor y limón y hervir suave.",
+   "Retirar del fuego antes de agregar el ron.",
+   "Cocinar a fuego bajo hasta lograr un almíbar.",
+   "Servir de inmediato sobre el helado."
+  ],
+  "tips": [
+   "Flambear es opcional.",
+   "No servir el alcohol desde la botella ni flambear bajo la campana."
+  ],
+  "eggFree": "Elegir helado sin huevo."
+ },
+ {
+  "id": "cobbler-durazno",
+  "name": "Cobbler de Durazno",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Estados Unidos",
+  "category": "Pays y tartas",
+  "servings": 6,
+  "info": "Horno 190 °C · 50-55 min",
+  "allergens": [
+   "Gluten",
+   "Leche"
+  ],
+  "ingredients": [
+   {
+    "shown": "700 g duraznos en rodajas",
+    "name": "Durazno",
+    "grams": 700
+   },
+   {
+    "shown": "100 g azúcar (50 + 50)",
+    "name": "Azúcar",
+    "grams": 100
+   },
+   {
+    "shown": "15 ml jugo de limón",
+    "name": "Jugo de limón",
+    "grams": 15
+   },
+   {
+    "shown": "10 g fécula de maíz",
+    "name": "Fécula de maíz",
+    "grams": 10
+   },
+   {
+    "shown": "2 g canela",
+    "name": "Canela",
+    "grams": 2
+   },
+   {
+    "shown": "180 g harina",
+    "name": "Harina común",
+    "grams": 180
+   },
+   {
+    "shown": "8 g polvo de hornear",
+    "name": "Polvo de hornear",
+    "grams": 8
+   },
+   {
+    "shown": "2 g sal",
+    "name": "Sal",
+    "grams": 2
+   },
+   {
+    "shown": "70 g mantequilla fría",
+    "name": "Mantequilla",
+    "grams": 70
+   },
+   {
+    "shown": "160 ml suero de leche",
+    "name": "Suero de leche",
+    "grams": 160
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   }
+  ],
+  "steps": [
+   "Mezclar fruta, media azúcar, limón, fécula y canela en la fuente.",
+   "Hornear 10 minutos.",
+   "Unir harina, resto de azúcar, polvo y sal; desmenuzar la mantequilla.",
+   "Agregar suero y vainilla y mezclar lo justo.",
+   "Poner cucharadas sobre la fruta dejando huecos.",
+   "Hornear 30-40 minutos hasta dorar y reposar 15."
+  ],
+  "tips": [
+   "Con fruta muy jugosa, un poco más de fécula."
+  ],
+  "eggFree": ""
+ },
+ {
+  "id": "zabaglione",
+  "name": "Zabaglione",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Italia",
+  "category": "Cremas y flanes",
+  "servings": 4,
+  "info": "Baño maría suave · 6-10 min",
+  "allergens": [
+   "Huevo",
+   "Sulfitos"
+  ],
+  "ingredients": [
+   {
+    "shown": "6 yemas",
+    "name": "Yemas",
+    "grams": 108
+   },
+   {
+    "shown": "75 g azúcar fina",
+    "name": "Azúcar",
+    "grams": 75
+   },
+   {
+    "shown": "120 ml vino Marsala",
+    "name": "Vino Marsala",
+    "grams": 120
+   },
+   {
+    "shown": "Pizca de sal",
+    "name": "Sal",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Poner un bol sobre agua apenas hirviendo, sin tocarla.",
+   "Batir yemas y azúcar hasta blanquear.",
+   "Añadir el Marsala poco a poco.",
+   "Batir sin parar hasta que forme cintas.",
+   "Cuidar que esté caliente por dentro sin cuajar.",
+   "Servir enseguida con frutas o biscotti."
+  ],
+  "tips": [
+   "Para mayor seguridad, medir 71 °C en el centro."
+  ],
+  "eggFree": "Variación sin huevo: 25 g de maicena, 250 ml de leche y 100 ml de jugo de uva."
+ },
+ {
+  "id": "isla-flotante",
+  "name": "Isla Flotante",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Francia",
+  "category": "Cremas y flanes",
+  "servings": 4,
+  "info": "Fuego bajo, sin hervir",
+  "allergens": [
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "600 ml leche entera",
+    "name": "Leche entera",
+    "grams": 600
+   },
+   {
+    "shown": "1 vaina o 5 ml de vainilla",
+    "name": "Vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "4 yemas",
+    "name": "Yemas",
+    "grams": 72
+   },
+   {
+    "shown": "3 claras",
+    "name": "Claras",
+    "grams": 99
+   },
+   {
+    "shown": "80 g azúcar (50 crema, 30 merengue)",
+    "name": "Azúcar glas",
+    "grams": 80
+   },
+   {
+    "shown": "60 g azúcar (caramelo)",
+    "name": "Azúcar para caramelo",
+    "grams": 60
+   },
+   {
+    "shown": "1 g cremor tártaro",
+    "name": "Cremor tártaro",
+    "grams": 1
+   },
+   {
+    "shown": "Pizca de sal",
+    "name": "Sal",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Calentar leche y vainilla. Batir yemas con 50 g de azúcar, templar y cocinar a fuego bajo hasta napar. Colar y enfriar.",
+   "Montar claras con sal y cremor; añadir 30 g de azúcar hasta picos brillantes.",
+   "Pochar porciones de merengue 1-2 minutos por lado.",
+   "Hacer un caramelo ámbar.",
+   "Servir los merengues sobre la crema fría y regar con caramelo."
+  ],
+  "tips": [
+   "El líquido no debe hervir o el merengue se deshace."
+  ],
+  "eggFree": "Sin huevo: 25 g de polvo para natillas y 10 g de maicena; merengue con 90 ml de aquafaba."
+ },
+ {
+  "id": "clafoutis",
+  "name": "Clafoutis de Cerezas",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Francia (Limousin)",
+  "category": "Pays y tartas",
+  "servings": 6,
+  "info": "Horno 180 °C · 35-45 min · molde de 23 cm",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "450 g cerezas",
+    "name": "Cerezas",
+    "grams": 450
+   },
+   {
+    "shown": "80 g harina",
+    "name": "Harina común",
+    "grams": 80
+   },
+   {
+    "shown": "90 g azúcar",
+    "name": "Azúcar",
+    "grams": 90
+   },
+   {
+    "shown": "3 huevos grandes",
+    "name": "Huevos",
+    "grams": 150
+   },
+   {
+    "shown": "250 ml leche entera",
+    "name": "Leche entera",
+    "grams": 250
+   },
+   {
+    "shown": "60 ml nata para montar",
+    "name": "Nata",
+    "grams": 60
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "3 g ralladura de limón",
+    "name": "Ralladura de limón",
+    "grams": 3
+   },
+   {
+    "shown": "15 g mantequilla (molde)",
+    "name": "Mantequilla",
+    "grams": 15
+   },
+   {
+    "shown": "10 g azúcar glas",
+    "name": "Azúcar glas",
+    "grams": 10
+   },
+   {
+    "shown": "Pizca de sal",
+    "name": "Sal",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Enmantequillar el molde y repartir las cerezas.",
+   "Batir harina, azúcar y sal; sumar los huevos uno a uno.",
+   "Añadir leche, nata, vainilla y ralladura.",
+   "Verter sobre la fruta y hornear hasta inflar y dorar.",
+   "Reposar 15 minutos y espolvorear azúcar glas."
+  ],
+  "tips": [
+   "Repartir bien la fruta.",
+   "Si las cerezas llevan hueso, avisar al servir."
+  ],
+  "eggFree": "Sin huevo: 180 g de tofu sedoso y 15 g de fécula."
+ },
+ {
+  "id": "budino-chocolate",
+  "name": "Budino de Chocolate",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Italia",
+  "category": "Cremas y flanes",
+  "servings": 4,
+  "info": "Enfriar mínimo 3 horas",
+  "allergens": [
+   "Leche",
+   "Huevo",
+   "Soya"
+  ],
+  "ingredients": [
+   {
+    "shown": "350 ml leche entera",
+    "name": "Leche entera",
+    "grams": 350
+   },
+   {
+    "shown": "150 ml nata",
+    "name": "Nata",
+    "grams": 150
+   },
+   {
+    "shown": "120 g chocolate negro",
+    "name": "Chocolate negro",
+    "grams": 120
+   },
+   {
+    "shown": "65 g azúcar fina",
+    "name": "Azúcar",
+    "grams": 65
+   },
+   {
+    "shown": "15 g cacao",
+    "name": "Cacao en polvo",
+    "grams": 15
+   },
+   {
+    "shown": "20 g maicena",
+    "name": "Maicena",
+    "grams": 20
+   },
+   {
+    "shown": "2 yemas",
+    "name": "Yemas",
+    "grams": 36
+   },
+   {
+    "shown": "25 g mantequilla",
+    "name": "Mantequilla sin sal",
+    "grams": 25
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "Pizca de sal",
+    "name": "Sal",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Mezclar azúcar, cacao y maicena; añadir leche y nata sin grumos.",
+   "Calentar y templar las yemas con parte de la mezcla.",
+   "Cocinar a fuego medio-bajo sin dejar de batir hasta espesar y burbujear 1 minuto.",
+   "Fuera del fuego, fundir chocolate y mantequilla; sumar vainilla y sal.",
+   "Envasar, cubrir con film pegado y refrigerar."
+  ],
+  "tips": [
+   "El film evita la costra."
+  ],
+  "eggFree": "Sin yemas: subir la maicena a 30 g."
+ },
+ {
+  "id": "sfogliatella",
+  "name": "Sfogliatella (versión con hojaldre)",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Italia (Nápoles)",
+  "category": "Hojaldres y fritos",
+  "servings": 8,
+  "info": "Horno 200 °C · 20-25 min",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo",
+   "Sulfitos"
+  ],
+  "ingredients": [
+   {
+    "shown": "500 g hojaldre de mantequilla",
+    "name": "Hojaldre",
+    "grams": 500
+   },
+   {
+    "shown": "250 ml leche",
+    "name": "Leche entera",
+    "grams": 250
+   },
+   {
+    "shown": "65 g sémola fina",
+    "name": "Sémola fina",
+    "grams": 65
+   },
+   {
+    "shown": "250 g ricotta escurrida",
+    "name": "Ricotta",
+    "grams": 250
+   },
+   {
+    "shown": "90 g azúcar fina",
+    "name": "Azúcar",
+    "grams": 90
+   },
+   {
+    "shown": "1 huevo mediano",
+    "name": "Huevos",
+    "grams": 45
+   },
+   {
+    "shown": "35 g naranja confitada",
+    "name": "Naranja confitada",
+    "grams": 35
+   },
+   {
+    "shown": "4 g ralladura de limón",
+    "name": "Ralladura de limón",
+    "grams": 4
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "20 g azúcar glas",
+    "name": "Azúcar glas",
+    "grams": 20
+   }
+  ],
+  "steps": [
+   "Cocinar la sémola en la leche 3-5 minutos y enfriar.",
+   "Unir ricotta, azúcar, huevo, naranja, ralladura, vainilla y la sémola fría.",
+   "Estirar el hojaldre y cortar 8 piezas.",
+   "Rellenar, doblar y sellar bien.",
+   "Pincelar con leche y enfriar 15 minutos.",
+   "Hornear hasta dorar y espolvorear azúcar glas."
+  ],
+  "tips": [
+   "No es la riccia laminada tradicional."
+  ],
+  "eggFree": "Sin huevo: 30 g de yogur espeso."
+ },
+ {
+  "id": "pay-pecanas",
+  "name": "Pay de Pecanas",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Estados Unidos (Sur)",
+  "category": "Pays y tartas",
+  "servings": 8,
+  "info": "Horno 175 °C · 45-55 min · molde de 23 cm",
+  "allergens": [
+   "Gluten",
+   "Frutos secos",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "1 base para pay sin hornear",
+    "name": "Base de masa para pay",
+    "grams": 250
+   },
+   {
+    "shown": "220 g pecanas",
+    "name": "Nueces pecanas",
+    "grams": 220
+   },
+   {
+    "shown": "150 g azúcar moreno",
+    "name": "Azúcar moreno",
+    "grams": 150
+   },
+   {
+    "shown": "180 g jarabe de maíz",
+    "name": "Jarabe de maíz",
+    "grams": 180
+   },
+   {
+    "shown": "55 g mantequilla derretida",
+    "name": "Mantequilla sin sal",
+    "grams": 55
+   },
+   {
+    "shown": "3 huevos grandes",
+    "name": "Huevos",
+    "grams": 150
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "2 g sal",
+    "name": "Sal",
+    "grams": 2
+   },
+   {
+    "shown": "1 g canela (opcional)",
+    "name": "Canela",
+    "grams": 1
+   }
+  ],
+  "steps": [
+   "Poner la base sobre una bandeja.",
+   "Batir azúcar, jarabe, mantequilla, huevos, vainilla, sal y canela.",
+   "Repartir las pecanas y verter el relleno.",
+   "Hornear hasta que el centro tiemble apenas; cubrir el borde si se dora rápido.",
+   "Enfriar al menos 3 horas."
+  ],
+  "tips": [
+   "Tostar antes las pecanas intensifica el sabor."
+  ],
+  "eggFree": "Sin huevo: 35 g de maicena y 45 ml de agua."
+ },
+ {
+  "id": "pain-perdu",
+  "name": "Pain Perdu",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Francia",
+  "category": "Postres al momento",
+  "servings": 4,
+  "info": "Sartén a fuego medio · 2-3 min por lado",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "8 rebanadas de brioche",
+    "name": "Brioche",
+    "grams": 400
+   },
+   {
+    "shown": "250 ml leche",
+    "name": "Leche entera",
+    "grams": 250
+   },
+   {
+    "shown": "100 ml crema",
+    "name": "Crema de leche",
+    "grams": 100
+   },
+   {
+    "shown": "2 huevos grandes",
+    "name": "Huevos",
+    "grams": 100
+   },
+   {
+    "shown": "35 g azúcar",
+    "name": "Azúcar",
+    "grams": 35
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "1 g canela",
+    "name": "Canela",
+    "grams": 1
+   },
+   {
+    "shown": "30 g mantequilla",
+    "name": "Mantequilla sin sal",
+    "grams": 30
+   }
+  ],
+  "steps": [
+   "Batir leche, crema, huevos, azúcar, vainilla y canela.",
+   "Remojar el pan 1-2 minutos por lado sin que se deshaga.",
+   "Derretir mantequilla en la sartén.",
+   "Dorar por tandas hasta que el centro esté caliente.",
+   "Servir con azúcar glas o fruta."
+  ],
+  "tips": [
+   "El pan algo duro absorbe mejor."
+  ],
+  "eggFree": "Sin huevo: 25 g de polvo para natillas."
+ },
+ {
+  "id": "affogato",
+  "name": "Affogato",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Italia",
+  "category": "Postres al momento",
+  "servings": 4,
+  "info": "Sin horno",
+  "allergens": [
+   "Leche",
+   "Huevo",
+   "Frutos secos",
+   "Gluten"
+  ],
+  "ingredients": [
+   {
+    "shown": "400 g helado de vainilla",
+    "name": "Helado de vainilla",
+    "grams": 400
+   },
+   {
+    "shown": "120 ml espresso (4 shots)",
+    "name": "Café espresso",
+    "grams": 120
+   },
+   {
+    "shown": "20 g chocolate en virutas (opcional)",
+    "name": "Chocolate negro",
+    "grams": 20
+   },
+   {
+    "shown": "4 galletas amaretti (opcional)",
+    "name": "Galletas amaretti",
+    "grams": 32
+   }
+  ],
+  "steps": [
+   "Enfriar 4 vasos.",
+   "Poner una bola de helado en cada uno.",
+   "Preparar el café justo al servir.",
+   "Verter el café en la mesa.",
+   "Terminar con chocolate o amaretti."
+  ],
+  "tips": [
+   "Affogato significa ahogado."
+  ],
+  "eggFree": "Elegir helado sin huevo."
+ },
+ {
+  "id": "zeppole",
+  "name": "Zeppole",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Italia (Nápoles)",
+  "category": "Hojaldres y fritos",
+  "servings": 12,
+  "info": "Freír a 170 °C",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "250 ml agua",
+    "name": "Agua",
+    "grams": 250
+   },
+   {
+    "shown": "80 g mantequilla",
+    "name": "Mantequilla sin sal",
+    "grams": 80
+   },
+   {
+    "shown": "150 g harina",
+    "name": "Harina común",
+    "grams": 150
+   },
+   {
+    "shown": "3 huevos grandes",
+    "name": "Huevos",
+    "grams": 150
+   },
+   {
+    "shown": "15 g azúcar",
+    "name": "Azúcar",
+    "grams": 15
+   },
+   {
+    "shown": "2 g sal",
+    "name": "Sal",
+    "grams": 2
+   },
+   {
+    "shown": "3 g ralladura de limón",
+    "name": "Ralladura de limón",
+    "grams": 3
+   },
+   {
+    "shown": "300 g crema pastelera",
+    "name": "Crema pastelera",
+    "grams": 300
+   },
+   {
+    "shown": "15 g azúcar glas",
+    "name": "Azúcar glas",
+    "grams": 15
+   },
+   {
+    "shown": "10-12 cerezas (opcional)",
+    "name": "Cerezas",
+    "grams": 60
+   }
+  ],
+  "steps": [
+   "Hervir agua, mantequilla, azúcar y sal; echar la harina de golpe y mezclar.",
+   "Secar la masa 1-2 minutos y entibiar.",
+   "Incorporar los huevos uno a uno.",
+   "Formar aros con manga sobre cuadros de papel.",
+   "Freír hasta dorar y escurrir.",
+   "Rellenar con crema, espolvorear y coronar."
+  ],
+  "tips": [
+   "Comprobar que el centro esté cocido.",
+   "El aceite para freír no está en el peso."
+  ],
+  "eggFree": "Sin huevo: 45 g de sustituto según el envase."
+ },
+ {
+  "id": "milhojas",
+  "name": "Milhojas (Mille-Feuille)",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Francia",
+  "category": "Hojaldres y fritos",
+  "servings": 6,
+  "info": "Horno 200 °C · 20-25 min + 3-5 min",
+  "allergens": [
+   "Gluten",
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "500 g hojaldre de mantequilla",
+    "name": "Hojaldre",
+    "grams": 500
+   },
+   {
+    "shown": "30 g azúcar glas (caramelizar)",
+    "name": "Azúcar glas para hojaldre",
+    "grams": 30
+   },
+   {
+    "shown": "500 ml leche",
+    "name": "Leche entera",
+    "grams": 500
+   },
+   {
+    "shown": "100 g azúcar glas",
+    "name": "Azúcar glas",
+    "grams": 100
+   },
+   {
+    "shown": "4 yemas",
+    "name": "Yemas",
+    "grams": 72
+   },
+   {
+    "shown": "25 g maicena",
+    "name": "Maicena",
+    "grams": 25
+   },
+   {
+    "shown": "1 vaina u 8 ml de vainilla",
+    "name": "Vainilla",
+    "grams": 8
+   },
+   {
+    "shown": "30 g mantequilla",
+    "name": "Mantequilla sin sal",
+    "grams": 30
+   },
+   {
+    "shown": "15 ml leche (pincelar)",
+    "name": "Leche para pincelar",
+    "grams": 15
+   }
+  ],
+  "steps": [
+   "Estirar, pinchar y hornear el hojaldre entre dos bandejas.",
+   "Destapar, espolvorear azúcar y caramelizar. Enfriar.",
+   "Batir yemas, azúcar, maicena y algo de leche; calentar el resto con vainilla.",
+   "Templar, devolver a la olla y cocinar hasta espesar. Añadir mantequilla y refrigerar.",
+   "Cortar rectángulos y armar capas.",
+   "Cortar con cuchillo de sierra."
+  ],
+  "tips": [
+   "Armar cerca de la hora de servir."
+  ],
+  "eggFree": "Sin huevo: 40 g de polvo para natillas y 15 g de maicena en vez de las yemas."
+ },
+ {
+  "id": "vacherin",
+  "name": "Vacherin",
+  "author": "Chef Celso Díaz",
+  "source": "Adaptada de una publicación de Chef Celso Díaz",
+  "country": "Francia / Suiza",
+  "category": "Merengues y helados",
+  "servings": 6,
+  "info": "Horno 110 °C · 90-120 min",
+  "allergens": [
+   "Leche",
+   "Huevo"
+  ],
+  "ingredients": [
+   {
+    "shown": "4 claras",
+    "name": "Claras",
+    "grams": 132
+   },
+   {
+    "shown": "200 g azúcar fina",
+    "name": "Azúcar",
+    "grams": 200
+   },
+   {
+    "shown": "8 g maicena",
+    "name": "Maicena",
+    "grams": 8
+   },
+   {
+    "shown": "5 ml vinagre blanco",
+    "name": "Vinagre blanco",
+    "grams": 5
+   },
+   {
+    "shown": "300 ml crema para batir",
+    "name": "Crema para batir",
+    "grams": 300
+   },
+   {
+    "shown": "25 g azúcar glas",
+    "name": "Azúcar glas",
+    "grams": 25
+   },
+   {
+    "shown": "5 ml vainilla",
+    "name": "Extracto de vainilla",
+    "grams": 5
+   },
+   {
+    "shown": "500 g helado o sorbete",
+    "name": "Helado",
+    "grams": 500
+   },
+   {
+    "shown": "250 g frutos rojos",
+    "name": "Frutos rojos",
+    "grams": 250
+   }
+  ],
+  "steps": [
+   "Dibujar dos círculos de 18 cm en papel.",
+   "Montar claras y añadir azúcar hasta picos firmes; sumar maicena y vinagre.",
+   "Hornear los discos hasta secar y enfriar dentro del horno.",
+   "Batir la crema con azúcar glas y vainilla.",
+   "Armar con helado, crema y fruta.",
+   "Congelar 30-60 minutos y servir."
+  ],
+  "tips": [
+   "Montar justo antes: el merengue absorbe humedad."
+  ],
+  "eggFree": "Sin huevo: 120 ml de aquafaba."
+ }
+]

@@ -138,6 +138,10 @@ export default function FormulasScreen() {
         </TouchableOpacity>
       </View>
 
+      <TouchableOpacity style={styles.importRow} onPress={() => router.push("/community" as never)} testID="open-library">
+        <Text style={styles.importText}>Biblioteca de recetas públicas</Text>
+      </TouchableOpacity>
+
       <TouchableOpacity style={styles.importRow} onPress={() => router.push("/import-recipe" as never)} testID="open-import">
         <Text style={styles.importText}>Importar receta de foto, PDF, web o texto</Text>
       </TouchableOpacity>
