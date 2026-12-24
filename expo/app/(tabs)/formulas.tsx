@@ -136,6 +136,10 @@ export default function FormulasScreen() {
         </TouchableOpacity>
       </View>
 
+      <TouchableOpacity style={styles.importRow} onPress={() => router.push("/import-recipe" as never)} testID="open-import">
+        <Text style={styles.importText}>Importar receta de foto, PDF, web o texto</Text>
+      </TouchableOpacity>
+
       <View style={styles.searchBar}>
         <Search size={16} color={Colors.light.textMuted} />
         <TextInput
@@ -338,6 +342,16 @@ export default function FormulasScreen() {
 }
 
 const styles = StyleSheet.create({
+  importRow: {
+    marginHorizontal: 16,
+    marginBottom: 10,
+    padding: 12,
+    alignItems: "center",
+    borderRadius: 12,
+    borderWidth: 1,
+    borderStyle: "dashed",
+    borderColor: Colors.light.primary,
+  },
   importBtn: {
     flexDirection: "row",
     alignItems: "center",

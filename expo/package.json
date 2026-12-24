@@ -46,7 +46,9 @@
     "expo-document-picker": "~14.0.8",
     "expo-file-system": "~19.0.24",
     "expo-print": "~15.0.8",
-    "expo-sharing": "~14.0.8"
+    "expo-sharing": "~14.0.8",
+    "@react-native-ml-kit/text-recognition": "^2.0.0",
+    "react-native-webview": "13.15.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
