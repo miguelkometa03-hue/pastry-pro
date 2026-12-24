@@ -210,7 +210,7 @@ export function createFlourIngredient(): FormulaIngredient {
     grams: 0,
     isFlour: true,
     isLiquid: false,
-    costPerKg: 1.5,
+    costPerKg: 0,
     locked: "none",
     inputMode: "percentage",
   };
@@ -224,7 +224,7 @@ export function createWaterIngredient(): FormulaIngredient {
     grams: 0,
     isFlour: false,
     isLiquid: true,
-    costPerKg: 0.01,
+    costPerKg: 0,
     locked: "none",
     inputMode: "percentage",
   };

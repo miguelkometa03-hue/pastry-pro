@@ -68,6 +68,10 @@ export interface SavedFormula {
   totalCost: number;
   costPerUnit: number;
   profitMargin: number;
+  labor?: number;
+  utilities?: number;
+  packaging?: number;
+  salePrice?: number;
   isFavorite: boolean;
   isPublic: boolean;
   tags: string[];

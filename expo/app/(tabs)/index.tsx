@@ -45,7 +45,7 @@ import { useLocalSearchParams } from "expo-router";
 
 import Colors from "@/constants/colors";
 import { formatCurrency, formatCurrencyPerKg } from "@/constants/appConfig";
-import useAppStore from "@/store/useAppStore";
+import useAppStore, { DEFAULT_LAB_COSTS, priceKey } from "@/store/useAppStore";
 import type { AreaType, SavedFormula } from "@/types";
 import {
   type FormulaIngredient,
@@ -70,6 +70,7 @@ type ProductionMode = "piezas" | "masa_total";
 
 export default function CalculatorScreen() {
   const { addFormula, updateFormula, formulas, currency, labDraft, setLabDraft } = useAppStore();
+  const { ingredientPrices, setIngredientPrice, labCosts, setLabCosts } = useAppStore();
   const params = useLocalSearchParams<{ editId?: string }>();
 
   const [area, setArea] = useState<AreaType>(labDraft?.area ?? "panaderia");
@@ -116,9 +117,33 @@ export default function CalculatorScreen() {
     return base;
   }, [productionMode, piecesNum, totalMassNum, weightNum, bakingLossEnabled, area, bakingLossNum]);
    
+  // El costo por kg sale del precio del paquete que escribió el usuario
+  const pricedIngredients = useMemo(
+    () =>
+      ingredients.map((ing) => {
+        const pack = ingredientPrices[priceKey(ing.name)];
+        if (!pack) return ing;
+        const price = parseFloat(pack.price) || 0;
+        const grams = parseFloat(pack.grams || "1000") || 0;
+        return { ...ing, costPerKg: grams > 0 ? (price / grams) * 1000 : 0 };
+      }),
+    [ingredients, ingredientPrices]
+  );
+
   const result = useMemo(() => {
-    return calculateFormula(area, ingredients, piecesNum, rawWeightPerPiece);
-  }, [area, ingredients, piecesNum, rawWeightPerPiece]);
+    return calculateFormula(area, pricedIngredients, piecesNum, rawWeightPerPiece);
+  }, [area, pricedIngredients, piecesNum, rawWeightPerPiece]);
+
+  const laborNum = parseFloat(labCosts.labor) || 0;
+  const utilitiesNum = parseFloat(labCosts.utilities) || 0;
+  const packagingNum = parseFloat(labCosts.packaging) || 0;
+  const marginNum = parseFloat(labCosts.margin) || 0;
+  const salePriceNum = parseFloat(labCosts.salePrice) || 0;
+  const batchCost = result.totalCost + laborNum + utilitiesNum + packagingNum * piecesNum;
+  const unitCost = piecesNum > 0 ? batchCost / piecesNum : 0;
+  const suggestedUnit = unitCost * (1 + marginNum / 100);
+  const finalUnit = salePriceNum > 0 ? salePriceNum : suggestedUnit;
+  const missingPrices = pricedIngredients.filter((i) => i.name.trim() && !(i.costPerKg > 0));
 
   const loadFormulaForEdit = useCallback((formula: SavedFormula) => {
     setLabDraft(null);
@@ -141,8 +166,15 @@ export default function CalculatorScreen() {
     setPieces(String(formula.pieces));
     setWeightPerPiece(String(formula.weightPerPiece));
     setSteps(formula.steps.map((s) => ({ ...s })));
+    setLabCosts({
+      labor: String(formula.labor || ""),
+      utilities: String(formula.utilities || ""),
+      packaging: String(formula.packaging || ""),
+      margin: String(Math.round(((formula.profitMargin || 2.5) - 1) * 100)),
+      salePrice: String(formula.salePrice || ""),
+    });
     setShowSteps(formula.steps.length > 0);
-  }, [setLabDraft]);
+  }, [setLabDraft, setLabCosts]);
 
   useEffect(() => {
     if (params.editId && params.editId !== loadedEditId.current) {
@@ -319,6 +351,7 @@ export default function CalculatorScreen() {
   );
 
   const handleReset = useCallback(() => {
+    setLabCosts({ ...DEFAULT_LAB_COSTS });
     setSaveMessage("");
     void impactAsync("Medium");
     setFormulaName("");
@@ -364,7 +397,7 @@ export default function CalculatorScreen() {
       cost: ci.cost,
       isFlour: ci.isFlour,
       isLiquid: ci.isLiquid,
-      costPerKg: ingredients.find((i) => i.id === ci.id)?.costPerKg ?? 0,
+      costPerKg: pricedIngredients.find((i) => i.id === ci.id)?.costPerKg ?? 0,
     }));
 
     if (editingFormulaId) {
@@ -377,8 +410,13 @@ export default function CalculatorScreen() {
         weightPerPiece: weightNum,
         hydration: result.hydration,
         totalWeight: result.totalWeight,
-        totalCost: result.totalCost,
-        costPerUnit: result.costPerUnit,
+        totalCost: Math.round(batchCost * 100) / 100,
+        costPerUnit: unitCost,
+        profitMargin: 1 + marginNum / 100,
+        labor: laborNum,
+        utilities: utilitiesNum,
+        packaging: packagingNum,
+        salePrice: salePriceNum,
         tags: [area],
       });
       void notificationAsync("Success");
@@ -395,9 +433,13 @@ export default function CalculatorScreen() {
         weightPerPiece: weightNum,
         hydration: result.hydration,
         totalWeight: result.totalWeight,
-        totalCost: result.totalCost,
-        costPerUnit: result.costPerUnit,
-        profitMargin: 2.5,
+        totalCost: Math.round(batchCost * 100) / 100,
+        costPerUnit: unitCost,
+        profitMargin: 1 + marginNum / 100,
+        labor: laborNum,
+        utilities: utilitiesNum,
+        packaging: packagingNum,
+        salePrice: salePriceNum,
         isFavorite: false,
         isPublic: false,
         tags: [area],
@@ -411,7 +453,7 @@ export default function CalculatorScreen() {
     }
 
     setSaveMessage(`✓ "${formulaName.trim()}" guardada. Está en la pestaña Fórmulas.`);
-  }, [formulaName, ingredients, result, area, steps, piecesNum, weightNum, addFormula, updateFormula, editingFormulaId]);
+  }, [formulaName, ingredients, result, area, steps, piecesNum, weightNum, addFormula, updateFormula, editingFormulaId, pricedIngredients, batchCost, unitCost, marginNum, laborNum, utilitiesNum, packagingNum, salePriceNum]);
 
   const handleLoadTemplate = useCallback((template: PrebuiltFormula) => {
     void impactAsync("Medium");
@@ -426,11 +468,12 @@ export default function CalculatorScreen() {
         grams: 0,
         isFlour: ing.isFlour,
         isLiquid: ing.isLiquid,
-        costPerKg: ing.costPerKg,
+        costPerKg: 0,
         locked: "none" as const,
         inputMode: "percentage" as const,
       }))
     );
+    setLabCosts({ salePrice: "" });
     setSteps(
       template.steps.map((s, idx) => ({
         id: `step-${Date.now()}-${idx}`,
@@ -707,22 +750,40 @@ export default function CalculatorScreen() {
                     </Text>
                   </TouchableOpacity>
                 </View>
+                </View>
+                <View style={styles.ingFields}>
+                {(["price", "grams"] as const).map((field) => {
+                  const pack = ingredientPrices[priceKey(ing.name)];
+                  return (
+                    <View key={field} style={styles.ingField}>
+                      <Text style={styles.ingColHeader}>
+                        {field === "price" ? "Precio paq." : "Trae g/ml"}
+                      </Text>
+                      <TextInput
+                        style={[styles.ingNumInput, styles.costInput]}
+                        value={pack?.[field] ?? ""}
+                        onChangeText={(v) =>
+                          setIngredientPrice(ing.name, {
+                            price: pack?.price ?? "",
+                            grams: pack?.grams ?? "1000",
+                            [field]: sanitizeDecimal(v),
+                          })
+                        }
+                        editable={!!ing.name.trim()}
+                        selectTextOnFocus
+                        placeholder={field === "price" ? "0" : "1000"}
+                        placeholderTextColor={Colors.light.textMuted}
+                        keyboardType="decimal-pad"
+                        inputMode="decimal"
+                      />
+                    </View>
+                  );
+                })}
                 <View style={styles.ingField}>
-                <Text style={styles.ingColHeader}>{currencyLabel}</Text>
-                <TextInput
-                  style={[styles.ingNumInput, styles.costInput]}
-                  value={typing?.key === `c${ing.id}` ? typing.text : formatDecimal(ing.costPerKg)}
-                  onChangeText={(v) => {
-                    const clean = sanitizeDecimal(v);
-                    setTyping({ key: `c${ing.id}`, text: clean });
-                    handleUpdateIngredient(ing.id, "costPerKg", clean);
-                  }}
-                  onBlur={() => setTyping(null)}
-                  placeholder="0"
-                  placeholderTextColor={Colors.light.textMuted}
-                  keyboardType="decimal-pad"
-                  inputMode="decimal"
-                />
+                  <Text style={styles.ingColHeader}>En receta</Text>
+                  <Text style={styles.ingCost}>
+                    {formatCurrency(result.ingredients.find((i) => i.id === ing.id)?.cost ?? 0, currency)}
+                  </Text>
                 </View>
                 </View>
               </View>
@@ -895,6 +956,55 @@ export default function CalculatorScreen() {
             )}
           </View>
 
+          {/* ── COSTOS Y PRECIO DE VENTA ─────────────────────────────────── */}
+          <View style={styles.sectionCard}>
+            <Text style={styles.sectionTitle}>COSTOS Y PRECIO</Text>
+            {(
+              [
+                ["labor", "Mano de obra (toda la tanda)"],
+                ["utilities", "Luz y gas (toda la tanda)"],
+                ["packaging", "Empaque (por pieza)"],
+                ["margin", "Ganancia sobre el costo (%)"],
+                ["salePrice", "Tu precio de venta por pieza (opcional)"],
+              ] as const
+            ).map(([field, label]) => (
+              <View key={field} style={styles.costRow}>
+                <Text style={styles.costLabel}>{label}</Text>
+                <TextInput
+                  style={[styles.ingNumInput, styles.costInput, styles.costRowInput]}
+                  value={labCosts[field]}
+                  onChangeText={(v) => setLabCosts({ [field]: sanitizeDecimal(v) })}
+                  selectTextOnFocus
+                  placeholder="0"
+                  placeholderTextColor={Colors.light.textMuted}
+                  keyboardType="decimal-pad"
+                  inputMode="decimal"
+                />
+              </View>
+            ))}
+            {missingPrices.length > 0 && (
+              <Text style={styles.costWarning}>
+                Falta el precio de: {missingPrices.map((i) => i.name).join(", ")}
+              </Text>
+            )}
+            {(
+              [
+                ["Ingredientes", result.totalCost],
+                ["Costo total de la tanda", batchCost],
+                ["Costo por pieza", unitCost],
+                ["Precio sugerido por pieza", suggestedUnit],
+                [salePriceNum > 0 ? "Ganancia con tu precio (tanda)" : "Ganancia estimada (tanda)", finalUnit * piecesNum - batchCost],
+              ] as const
+            ).map(([label, amount]) => (
+              <View key={label} style={styles.costRow}>
+                <Text style={styles.costLabel}>{label}</Text>
+                <Text style={[styles.costTotal, amount < 0 && { color: Colors.light.error }]}>
+                  {formatCurrency(amount, currency)}
+                </Text>
+              </View>
+            ))}
+          </View>
+
           {/* ── RESULTADO EN VIVO ─────────────────────────────────────────── */}
           {result.totalWeight > 0 && (
             <Animated.View
@@ -933,13 +1043,13 @@ export default function CalculatorScreen() {
                 )}
                 <View style={styles.statBox}>
                   <Text style={styles.statCurrency}>
-                    {formatCurrency(result.totalCost, currency)}
+                    {formatCurrency(batchCost, currency)}
                   </Text>
                   <Text style={styles.statLabel}>Costo total</Text>
                 </View>
                 <View style={styles.statBox}>
                   <Text style={styles.statCurrency}>
-                    {formatCurrency(result.costPerUnit, currency)}
+                    {formatCurrency(unitCost, currency)}
                   </Text>
                   <Text style={styles.statLabel}>Costo/pieza</Text>
                 </View>
@@ -1027,10 +1137,10 @@ export default function CalculatorScreen() {
 
               <View style={styles.priceSuggestion}>
                 <Text style={styles.priceSuggestionLabel}>
-                  Precio sugerido (×2.5)
+                  {salePriceNum > 0 ? "Tu precio de venta" : "Precio sugerido"}
                 </Text>
                 <Text style={styles.priceSuggestionValue}>
-                  {formatCurrency(result.costPerUnit * 2.5, currency)} /pieza
+                  {formatCurrency(finalUnit, currency)} /pieza
                 </Text>
               </View>
             </Animated.View>
@@ -1228,6 +1338,41 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 14,
     color: Colors.light.text,
+  },
+  ingCost: {
+    height: 44,
+    lineHeight: 44,
+    textAlign: "center",
+    fontSize: 15,
+    fontWeight: "700" as const,
+    color: Colors.light.success,
+  },
+  costRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    marginTop: 10,
+  },
+  costLabel: {
+    flex: 1,
+    fontSize: 14,
+    color: Colors.light.textSecondary,
+  },
+  costRowInput: {
+    width: 120,
+    flexBasis: "auto" as const,
+    flex: 0,
+  },
+  costTotal: {
+    fontSize: 16,
+    fontWeight: "700" as const,
+    color: Colors.light.text,
+  },
+  costWarning: {
+    marginTop: 12,
+    fontSize: 13,
+    color: Colors.light.warning,
   },
   scrollContent: {
     paddingHorizontal: 16,

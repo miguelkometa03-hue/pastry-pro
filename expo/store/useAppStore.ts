@@ -78,6 +78,10 @@ interface AppState {
   updateProductionItem: (id: string, updates: Partial<ProductionPlanItem>) => void;
   deleteProductionItem: (id: string) => void;
 
+  ingredientPrices: Record<string, PackagePrice>;
+  setIngredientPrice: (name: string, price: PackagePrice) => void;
+  labCosts: LabCosts;
+  setLabCosts: (patch: Partial<LabCosts>) => void;
   priceHistory: PriceHistoryEntry[];
   addPriceEntry: (entry: PriceHistoryEntry) => void;
 
@@ -394,6 +398,31 @@ const initialNotifications: Notification[] = [
   },
 ];
 
+// Precio de un paquete tal como se compra
+export interface PackagePrice {
+  price: string;
+  grams: string;
+}
+
+// Costos que pone el usuario (texto, para poder escribir decimales)
+export interface LabCosts {
+  labor: string;
+  utilities: string;
+  packaging: string;
+  margin: string;
+  salePrice: string;
+}
+
+export const DEFAULT_LAB_COSTS: LabCosts = {
+  labor: "",
+  utilities: "",
+  packaging: "",
+  margin: "150",
+  salePrice: "",
+};
+
+export const priceKey = (name: string) => name.trim().toLowerCase();
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -519,6 +548,13 @@ export const useAppStore = create<AppState>()(
           productionPlan: state.productionPlan.filter((p) => p.id !== id),
         })),
 
+      ingredientPrices: {},
+      setIngredientPrice: (name, price) =>
+        set((state) => ({
+          ingredientPrices: { ...state.ingredientPrices, [priceKey(name)]: price },
+        })),
+      labCosts: DEFAULT_LAB_COSTS,
+      setLabCosts: (patch) => set((state) => ({ labCosts: { ...state.labCosts, ...patch } })),
       priceHistory: initialPriceHistory,
       addPriceEntry: (entry) =>
         set((state) => ({
@@ -596,6 +632,8 @@ export const useAppStore = create<AppState>()(
         notifications: state.notifications,
         productionPlan: state.productionPlan,
         priceHistory: state.priceHistory,
+        ingredientPrices: state.ingredientPrices,
+        labCosts: state.labCosts,
         productionHistory: state.productionHistory,
         communityFormulas: state.communityFormulas,
       }),

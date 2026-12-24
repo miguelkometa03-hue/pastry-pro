@@ -93,7 +93,7 @@ export default function FichaDetailScreen() {
       ).join("\n")
       : "";
 
-    return `${formula.name}\n${formula.area === "panaderia" ? "Panadería" : "Pastelería"}\n${formula.hydration > 0 ? `Hidratación: ${formula.hydration}%\n` : ""}Piezas: ${formula.pieces} × ${formula.weightPerPiece}g\nPeso total: ${formula.totalWeight.toFixed(0)}g\n\nIngredientes:\n${ingredientsList}\n\nCosto total: ${formatCurrency(formula.totalCost, currency)}\nCosto/pieza: ${formatCurrency(formula.costPerUnit, currency)}\nPrecio sugerido (×2.5): ${formatCurrency(formula.costPerUnit * 2.5, currency)}/pieza${stepsText}\n\n— Leche y Miel`;
+    return `${formula.name}\n${formula.area === "panaderia" ? "Panadería" : "Pastelería"}\n${formula.hydration > 0 ? `Hidratación: ${formula.hydration}%\n` : ""}Piezas: ${formula.pieces} × ${formula.weightPerPiece}g\nPeso total: ${formula.totalWeight.toFixed(0)}g\n\nIngredientes:\n${ingredientsList}\n\nCosto total: ${formatCurrency(formula.totalCost, currency)}\nCosto/pieza: ${formatCurrency(formula.costPerUnit, currency)}\n${formula.salePrice ? "Precio de venta" : "Precio sugerido"}: ${formatCurrency(formula.salePrice || formula.costPerUnit * (formula.profitMargin ?? 2.5), currency)}/pieza${stepsText}\n\n— Leche y Miel`;
   }, [formula, currency]);
 
   const handleShare = useCallback(async () => {
@@ -110,7 +110,7 @@ export default function FichaDetailScreen() {
     const cc = getCurrencyConfig(currency);
     const totalTime = formula.steps.reduce((sum, s) => sum + s.duration, 0);
     const margin = formula.profitMargin ?? 2.5;
-    const suggestedPrice = formula.costPerUnit * margin;
+    const suggestedPrice = formula.salePrice || formula.costPerUnit * margin;
 
     const ingredientRows = formula.ingredients
       .map(
@@ -126,7 +126,7 @@ export default function FichaDetailScreen() {
       )
       .join("");
 
-    return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${formula.name} - Leche y Miel</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#FFFFFF;color:#26211C;padding:24px;max-width:800px;margin:0 auto}h1{font-size:28px;margin-bottom:4px}h2{font-size:14px;color:#A8641A;letter-spacing:1.5px;text-transform:uppercase;margin:24px 0 12px;border-bottom:2px solid #A8641A;padding-bottom:6px}.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:1px}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}.stat-box{background:#FFFFFF;border:1px solid #D9D5CF;border-radius:12px;padding:14px;text-align:center}.stat-value{font-size:20px;font-weight:700;color:#26211C}.stat-label{font-size:11px;color:#5C554D;margin-top:4px}table{width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid #D9D5CF;border-radius:12px;overflow:hidden;margin-bottom:16px}th{padding:10px 12px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#5C554D;background:#EFEDEA;border-bottom:2px solid #D9D5CF}.cost-highlight{background:#1E7A3C20;border:1px solid #1E7A3C;border-radius:12px;padding:16px;text-align:center;margin:16px 0}.cost-highlight .value{font-size:28px;font-weight:700;color:#1E7A3C}.cost-highlight .label{font-size:12px;color:#5C554D;margin-top:4px}.footer{text-align:center;margin-top:32px;padding-top:16px;border-top:1px solid #D9D5CF;color:#736C64;font-size:12px}@media print{body{background:#fff;color:#111}table,th,.stat-box{background:#f9f9f9;border-color:#ddd;color:#111}th{background:#eee;color:#666}.badge{border:1px solid #ccc}.cost-highlight{background:#e8ffe8;border-color:#1E7A3C}.stat-value,.cost-highlight .value{color:#111}.stat-label,.cost-highlight .label{color:#666}h2{color:#C67A1A}}</style></head><body><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px"><div><span class="badge" style="background:${formula.area === "panaderia" ? "#A8641A20" : "#8F6B0020"};color:${formula.area === "panaderia" ? "#A8641A" : "#8F6B00"};margin-bottom:8px;">${formula.area === "panaderia" ? "PANADERÍA" : "PASTELERÍA"}</span><h1>${formula.name}</h1>${formula.description ? `<p style="color:#5C554D;margin-top:6px;">${formula.description}</p>` : ""}</div><div style="text-align:right;color:#5C554D;font-size:12px;"><div>Leche y Miel</div><div style="margin-top:2px;">${new Date().toLocaleDateString()}</div></div></div><div class="stats-grid">${formula.area === "panaderia" && formula.hydration > 0 ? `<div class="stat-box"><div class="stat-value" style="color:#1D64B8;">${formula.hydration}%</div><div class="stat-label">Hidratación</div></div>` : ""}<div class="stat-box"><div class="stat-value">${formula.pieces}×${formula.weightPerPiece}g</div><div class="stat-label">Producción</div></div><div class="stat-box"><div class="stat-value">${(formula.totalWeight / 1000).toFixed(2)}kg</div><div class="stat-label">Peso total</div></div><div class="stat-box"><div class="stat-value">${totalTime > 0 ? formatDuration(totalTime) : "—"}</div><div class="stat-label">Tiempo total</div></div></div><h2>Ingredientes</h2><table><thead><tr><th style="text-align:left;">Ingrediente</th><th style="text-align:right;">%</th><th style="text-align:right;">Gramos</th><th style="text-align:right;">Costo</th></tr></thead><tbody>${ingredientRows}<tr style="background:#A8641A15;font-weight:700;"><td style="padding:10px 12px;">Total</td><td style="padding:10px 12px;text-align:right;">${formatDecimal(formula.ingredients.reduce((s, i) => s + i.percentage, 0))}%</td><td style="padding:10px 12px;text-align:right;">${formula.totalWeight.toFixed(0)}g</td><td style="padding:10px 12px;text-align:right;color:#1E7A3C;">${cc.symbol}${formula.totalCost.toFixed(cc.decimals)}</td></tr></tbody></table>${formula.steps.length > 0 ? `<h2>Proceso</h2><table><thead><tr><th style="width:30px;text-align:center;">#</th><th>Descripción</th><th style="text-align:right;">Tiempo</th><th style="text-align:right;">Temp.</th></tr></thead><tbody>${stepsRows}</tbody></table>` : ""}<h2>Análisis de Costos</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;"><div class="stat-box"><div class="stat-value" style="color:#1E7A3C;font-size:16px;">${cc.symbol}${formula.totalCost.toFixed(cc.decimals)}</div><div class="stat-label">Costo total</div></div><div class="stat-box"><div class="stat-value" style="color:#1E7A3C;font-size:16px;">${cc.symbol}${formula.costPerUnit.toFixed(cc.decimals)}</div><div class="stat-label">Costo/pieza</div></div><div class="stat-box"><div class="stat-value" style="color:#A8641A;font-size:16px;">×${margin.toFixed(1)}</div><div class="stat-label">Margen</div></div></div><div class="cost-highlight"><div class="label">Precio sugerido de venta</div><div class="value">${cc.symbol}${suggestedPrice.toFixed(cc.decimals)} /pieza</div><div class="label" style="margin-top:8px;">Ganancia estimada: ${cc.symbol}${(suggestedPrice * formula.pieces - formula.totalCost).toFixed(cc.decimals)} por lote</div></div><div class="footer">Ficha técnica generada por <strong>Leche y Miel</strong> — Herramienta profesional de formulación</div></body></html>`;
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${formula.name} - Leche y Miel</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#FFFFFF;color:#26211C;padding:24px;max-width:800px;margin:0 auto}h1{font-size:28px;margin-bottom:4px}h2{font-size:14px;color:#A8641A;letter-spacing:1.5px;text-transform:uppercase;margin:24px 0 12px;border-bottom:2px solid #A8641A;padding-bottom:6px}.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:1px}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}.stat-box{background:#FFFFFF;border:1px solid #D9D5CF;border-radius:12px;padding:14px;text-align:center}.stat-value{font-size:20px;font-weight:700;color:#26211C}.stat-label{font-size:11px;color:#5C554D;margin-top:4px}table{width:100%;border-collapse:collapse;background:#FFFFFF;border:1px solid #D9D5CF;border-radius:12px;overflow:hidden;margin-bottom:16px}th{padding:10px 12px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#5C554D;background:#EFEDEA;border-bottom:2px solid #D9D5CF}.cost-highlight{background:#1E7A3C20;border:1px solid #1E7A3C;border-radius:12px;padding:16px;text-align:center;margin:16px 0}.cost-highlight .value{font-size:28px;font-weight:700;color:#1E7A3C}.cost-highlight .label{font-size:12px;color:#5C554D;margin-top:4px}.footer{text-align:center;margin-top:32px;padding-top:16px;border-top:1px solid #D9D5CF;color:#736C64;font-size:12px}@media print{body{background:#fff;color:#111}table,th,.stat-box{background:#f9f9f9;border-color:#ddd;color:#111}th{background:#eee;color:#666}.badge{border:1px solid #ccc}.cost-highlight{background:#e8ffe8;border-color:#1E7A3C}.stat-value,.cost-highlight .value{color:#111}.stat-label,.cost-highlight .label{color:#666}h2{color:#C67A1A}}</style></head><body><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px"><div><span class="badge" style="background:${formula.area === "panaderia" ? "#A8641A20" : "#8F6B0020"};color:${formula.area === "panaderia" ? "#A8641A" : "#8F6B00"};margin-bottom:8px;">${formula.area === "panaderia" ? "PANADERÍA" : "PASTELERÍA"}</span><h1>${formula.name}</h1>${formula.description ? `<p style="color:#5C554D;margin-top:6px;">${formula.description}</p>` : ""}</div><div style="text-align:right;color:#5C554D;font-size:12px;"><div>Leche y Miel</div><div style="margin-top:2px;">${new Date().toLocaleDateString()}</div></div></div><div class="stats-grid">${formula.area === "panaderia" && formula.hydration > 0 ? `<div class="stat-box"><div class="stat-value" style="color:#1D64B8;">${formula.hydration}%</div><div class="stat-label">Hidratación</div></div>` : ""}<div class="stat-box"><div class="stat-value">${formula.pieces}×${formula.weightPerPiece}g</div><div class="stat-label">Producción</div></div><div class="stat-box"><div class="stat-value">${(formula.totalWeight / 1000).toFixed(2)}kg</div><div class="stat-label">Peso total</div></div><div class="stat-box"><div class="stat-value">${totalTime > 0 ? formatDuration(totalTime) : "—"}</div><div class="stat-label">Tiempo total</div></div></div><h2>Ingredientes</h2><table><thead><tr><th style="text-align:left;">Ingrediente</th><th style="text-align:right;">%</th><th style="text-align:right;">Gramos</th><th style="text-align:right;">Costo</th></tr></thead><tbody>${ingredientRows}<tr style="background:#A8641A15;font-weight:700;"><td style="padding:10px 12px;">Total</td><td style="padding:10px 12px;text-align:right;">${formatDecimal(formula.ingredients.reduce((s, i) => s + i.percentage, 0))}%</td><td style="padding:10px 12px;text-align:right;">${formula.totalWeight.toFixed(0)}g</td><td style="padding:10px 12px;text-align:right;color:#1E7A3C;">${cc.symbol}${formula.ingredients.reduce((s, i) => s + i.cost, 0).toFixed(cc.decimals)}</td></tr></tbody></table>${formula.steps.length > 0 ? `<h2>Proceso</h2><table><thead><tr><th style="width:30px;text-align:center;">#</th><th>Descripción</th><th style="text-align:right;">Tiempo</th><th style="text-align:right;">Temp.</th></tr></thead><tbody>${stepsRows}</tbody></table>` : ""}<h2>Análisis de Costos</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;"><div class="stat-box"><div class="stat-value" style="color:#1E7A3C;font-size:16px;">${cc.symbol}${formula.totalCost.toFixed(cc.decimals)}</div><div class="stat-label">Costo total</div></div><div class="stat-box"><div class="stat-value" style="color:#1E7A3C;font-size:16px;">${cc.symbol}${formula.costPerUnit.toFixed(cc.decimals)}</div><div class="stat-label">Costo/pieza</div></div><div class="stat-box"><div class="stat-value" style="color:#A8641A;font-size:16px;">×${margin.toFixed(1)}</div><div class="stat-label">Margen</div></div></div><div class="cost-highlight"><div class="label">${formula.salePrice ? "Precio de venta" : "Precio sugerido de venta"}</div><div class="value">${cc.symbol}${suggestedPrice.toFixed(cc.decimals)} /pieza</div><div class="label" style="margin-top:8px;">Ganancia estimada: ${cc.symbol}${(suggestedPrice * formula.pieces - formula.totalCost).toFixed(cc.decimals)} por lote</div></div><div class="footer">Ficha técnica generada por <strong>Leche y Miel</strong> — Herramienta profesional de formulación</div></body></html>`;
   }, [formula, currency]);
 
   const handlePrint = useCallback(async () => {
@@ -211,7 +211,7 @@ export default function FichaDetailScreen() {
   const totalTime = formula.steps.reduce((sum, s) => sum + s.duration, 0);
   const currentMargin = marginMultiplier ? parseFloat(marginMultiplier) : (formula.profitMargin ?? 2.5);
   const effectiveMargin = isNaN(currentMargin) || currentMargin <= 0 ? 2.5 : currentMargin;
-  const suggestedPrice = formula.costPerUnit * effectiveMargin;
+  const suggestedPrice = formula.salePrice || formula.costPerUnit * effectiveMargin;
 
   return (
     <>
@@ -512,7 +512,7 @@ export default function FichaDetailScreen() {
                       { color: Colors.light.success },
                     ]}
                   >
-                    {formatCurrency(formula.totalCost, currency)}
+                    {formatCurrency(formula.ingredients.reduce((s, i) => s + i.cost, 0), currency)}
                   </Text>
                 </View>
               </View>
@@ -590,7 +590,7 @@ export default function FichaDetailScreen() {
                 <Text style={styles.cardLabel}>ANÁLISIS DE COSTOS</Text>
 
                 <View style={styles.costRow}>
-                  <Text style={styles.costLabel}>Costo ingredientes</Text>
+                  <Text style={styles.costLabel}>Costo total de la tanda</Text>
                   <Text style={styles.costValue}>
                     {formatCurrency(formula.totalCost, currency)}
                   </Text>
@@ -638,6 +638,19 @@ export default function FichaDetailScreen() {
                   ))}
                 </View>
 
+                {[
+                  ["Mano de obra", formula.labor],
+                  ["Luz y gas", formula.utilities],
+                  ["Empaque", (formula.packaging ?? 0) * formula.pieces],
+                ].map(([label, amount]) =>
+                  Number(amount) > 0 ? (
+                    <View key={String(label)} style={styles.costRow}>
+                      <Text style={styles.costLabel}>{label}</Text>
+                      <Text style={styles.costValue}>{formatCurrency(Number(amount), currency)}</Text>
+                    </View>
+                  ) : null
+                )}
+
                 <View style={styles.costDivider} />
 
                 <View style={styles.marginSection}>
@@ -664,7 +677,7 @@ export default function FichaDetailScreen() {
 
                 <View style={styles.costHighlight}>
                   <Text style={styles.costHighlightLabel}>
-                    Precio sugerido (×{effectiveMargin.toFixed(1)})
+                    {formula.salePrice ? "Tu precio de venta" : `Precio sugerido (×${effectiveMargin.toFixed(1)})`}
                   </Text>
                   <Text style={styles.costHighlightValue}>
                     {formatCurrency(suggestedPrice, currency)} /pieza
@@ -1190,7 +1203,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.primary,
   },
   costIngAmount: {
-    width: 55,
+    minWidth: 78,
     fontSize: 12,
     fontWeight: "600" as const,
     color: Colors.light.text,
