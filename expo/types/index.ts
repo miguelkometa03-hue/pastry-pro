@@ -161,6 +161,7 @@ export interface ProductionPlanItem {
   totalWeight: number;
   totalCost: number;
   status: "pendiente" | "en_proceso" | "completado";
+  consumed?: Record<string, number>;
   notes?: string;
   createdAt: string;
 }

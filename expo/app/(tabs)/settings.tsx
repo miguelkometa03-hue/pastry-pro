@@ -5,7 +5,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
-  StyleSheet,
+  StyleSheet, Linking
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
@@ -178,6 +178,28 @@ export default function SettingsScreen() {
             <Text style={styles.sectionTitle}>Herramientas</Text>
           </View>
 
+          <TouchableOpacity style={styles.toolCard} onPress={() => router.push("/ai-review" as never)} activeOpacity={0.7} testID="open-ai">
+            <View style={[styles.toolIcon, { backgroundColor: Colors.light.goldMuted }]}>
+              <FlaskConical size={18} color={Colors.light.gold} />
+            </View>
+            <View style={styles.toolInfo}>
+              <Text style={styles.toolTitle}>Revisión con IA · Pro</Text>
+              <Text style={styles.toolDesc}>Recetas y fotos de producto</Text>
+            </View>
+            <ChevronRight size={16} color={Colors.light.textMuted} />
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.toolCard} onPress={() => router.push("/water" as never)} activeOpacity={0.7} testID="open-water-settings">
+            <View style={[styles.toolIcon, { backgroundColor: Colors.light.goldMuted }]}>
+              <FlaskConical size={18} color={Colors.light.gold} />
+            </View>
+            <View style={styles.toolInfo}>
+              <Text style={styles.toolTitle}>Agua y hielo</Text>
+              <Text style={styles.toolDesc}>Según la temperatura del lugar</Text>
+            </View>
+            <ChevronRight size={16} color={Colors.light.textMuted} />
+          </TouchableOpacity>
+
           <TouchableOpacity
             style={styles.toolCard}
             onPress={() => router.push("/price-history" as never)}
@@ -244,6 +266,9 @@ export default function SettingsScreen() {
         </View>
 
         <View style={{ height: 40 }} />
+        <TouchableOpacity style={{ padding: 20, alignItems: "center" }} onPress={() => void Linking.openURL("https://miguelkometa03-hue.github.io/pastry-pro/privacidad.html")}>
+          <Text style={{ color: Colors.light.primary, fontWeight: "600" }}>Política de privacidad</Text>
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );

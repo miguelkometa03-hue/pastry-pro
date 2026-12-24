@@ -28,6 +28,7 @@ import { showAlert } from "@/utils/alert";
 
 import Colors from "@/constants/colors";
 import { formatCurrency } from "@/constants/appConfig";
+import { useIsPro } from "@/components/ProLock";
 import useAppStore from "@/store/useAppStore";
 import { pickTextFile } from "@/utils/files";
 import { parseRecipe } from "@/utils/recipeFile";
@@ -35,6 +36,7 @@ import { parseRecipe } from "@/utils/recipeFile";
 type FilterType = "todas" | "panaderia" | "pasteleria" | "favoritas";
 
 export default function FormulasScreen() {
+  const isPro = useIsPro();
   const router = useRouter();
   const { formulas, toggleFavorite, deleteFormula, duplicateFormula, currency } = useAppStore();
   const [search, setSearch] = useState("");
@@ -295,9 +297,9 @@ export default function FormulasScreen() {
 
                 <View style={{ flex: 1 }} />
 
-                <Text style={styles.cardPrice}>
+                {isPro && <Text style={styles.cardPrice}>
                   {formatCurrency(formula.totalCost, currency)}
-                </Text>
+                </Text>}
                 <ChevronRight size={16} color={Colors.light.textMuted} />
               </View>
 

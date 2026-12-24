@@ -28,11 +28,12 @@ import { showAlert } from "@/utils/alert";
 import Colors from "@/constants/colors";
 import { formatCurrency } from "@/constants/appConfig";
 import useAppStore from "@/store/useAppStore";
+import { useIsPro } from "@/components/ProLock";
+import { useRouter } from "expo-router";
+import { todayKey } from "@/utils/materials";
 import type { ProductionPlanItem } from "@/types";
 
-function formatDateKey(date: Date): string {
-  return date.toISOString().split("T")[0];
-}
+const formatDateKey = (date: Date): string => todayKey(date);
 
 function formatDateDisplay(dateStr: string): string {
   const d = new Date(dateStr + "T12:00:00");
@@ -54,8 +55,12 @@ export default function PlannerScreen() {
     deleteProductionItem,
     addProductionHistory,
     currency,
+    consumeStock,
+    restoreStock,
   } = useAppStore();
 
+  const isPro = useIsPro();
+  const router = useRouter();
   const [selectedDate, setSelectedDate] = useState(formatDateKey(new Date()));
   const [showAddForm, setShowAddForm] = useState(false);
   const [selectedFormulaId, setSelectedFormulaId] = useState<string | null>(null);
@@ -142,7 +147,15 @@ export default function PlannerScreen() {
           ? "completado"
           : "pendiente";
 
-      updateProductionItem(item.id, { status: nextStatus });
+      // Al completar se descuenta del inventario; al deshacerlo se devuelve lo descontado
+      let consumed = item.consumed;
+      if (nextStatus === "completado") {
+        consumed = consumeStock(item);
+      } else if (item.consumed) {
+        restoreStock(item.consumed);
+        consumed = undefined;
+      }
+      updateProductionItem(item.id, { status: nextStatus, consumed });
 
       if (nextStatus === "completado") {
         addProductionHistory({
@@ -157,7 +170,7 @@ export default function PlannerScreen() {
         void notificationAsync("Success");
       }
     },
-    [updateProductionItem, addProductionHistory]
+    [updateProductionItem, addProductionHistory, consumeStock, restoreStock]
   );
 
   const handleDeleteItem = useCallback(
@@ -205,6 +218,10 @@ export default function PlannerScreen() {
           <Plus size={20} color={Colors.light.textInverse} />
         </TouchableOpacity>
       </View>
+
+      <TouchableOpacity style={{ marginHorizontal: 20, marginBottom: 10, borderWidth: 1, borderColor: Colors.light.primary, borderRadius: 12, paddingVertical: 10, alignItems: "center" }} onPress={() => router.push("/materials" as never)} testID="open-materials">
+        <Text style={{ color: Colors.light.primary, fontWeight: "700" }}>Materia prima e inventario</Text>
+      </TouchableOpacity>
 
       <View style={styles.weekNav}>
         <TouchableOpacity onPress={() => navigateWeek(-1)} hitSlop={10}>
@@ -356,13 +373,13 @@ export default function PlannerScreen() {
               </Text>
               <Text style={styles.summaryLabel}>total</Text>
             </View>
-            <View style={styles.summaryDivider} />
-            <View style={styles.summaryItem}>
+            {isPro && <View style={styles.summaryDivider} />}
+            {isPro && <View style={styles.summaryItem}>
               <Text style={styles.summaryValueGreen}>
                 {formatCurrency(dayTotals.cost, currency)}
               </Text>
               <Text style={styles.summaryLabel}>costo</Text>
-            </View>
+            </View>}
           </View>
         )}
 
@@ -417,9 +434,9 @@ export default function PlannerScreen() {
                   <Text style={styles.planCardWeight}>
                     {(item.totalWeight / 1000).toFixed(1)}kg
                   </Text>
-                  <Text style={styles.planCardCost}>
+                  {isPro && <Text style={styles.planCardCost}>
                     {formatCurrency(item.totalCost, currency)}
-                  </Text>
+                  </Text>}
                 </View>
 
                 <TouchableOpacity

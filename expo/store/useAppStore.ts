@@ -1,3 +1,4 @@
+import { ingredientNeeds } from "@/utils/materials";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -82,6 +83,12 @@ interface AppState {
   setIngredientPrice: (name: string, price: PackagePrice) => void;
   labCosts: LabCosts;
   setLabCosts: (patch: Partial<LabCosts>) => void;
+  stock: Record<string, string>;
+  setStock: (key: string, grams: string) => void;
+  consumeStock: (item: ProductionPlanItem) => Record<string, number>;
+  restoreStock: (consumed: Record<string, number>) => void;
+  waterInputs: WaterInputs;
+  setWaterInputs: (patch: Partial<WaterInputs>) => void;
   priceHistory: PriceHistoryEntry[];
   addPriceEntry: (entry: PriceHistoryEntry) => void;
 
@@ -205,66 +212,7 @@ const initialFormulas: SavedFormula[] = [
   },
 ];
 
-const initialPosts: FeedPost[] = [
-  {
-    id: "p1",
-    authorId: "user-2",
-    authorName: "María Repostera",
-    authorAvatar: "https://i.pravatar.cc/150?u=maria",
-    authorTitle: "Chef Pastelera · 8 años",
-    content: "¡Mi primera baguette con masa madre! 48h de fermentación fría. La miga quedó increíble",
-    images: ["https://images.unsplash.com/photo-1597079910443-60c43fc4f729?w=400"],
-    isHelpRequest: false,
-    postType: "trabajo",
-    reactions: [
-      { type: "like", count: 32, userReacted: false },
-      { type: "fire", count: 15, userReacted: false },
-      { type: "bread", count: 8, userReacted: false },
-      { type: "clap", count: 5, userReacted: false },
-    ],
-    comments: [
-      {
-        id: "c1",
-        authorId: "user-3",
-        authorName: "Carlos Artesano",
-        authorAvatar: "https://i.pravatar.cc/150?u=carlos",
-        content: "¡Excelente oven spring! El corte vertical quedó perfecto.",
-        likes: 4,
-        createdAt: new Date(Date.now() - 3600000).toISOString(),
-      },
-    ],
-    createdAt: new Date(Date.now() - 7200000).toISOString(),
-  },
-  {
-    id: "p2",
-    authorId: "user-3",
-    authorName: "Carlos Artesano",
-    authorAvatar: "https://i.pravatar.cc/150?u=carlos",
-    authorTitle: "Maestro Panadero · 12 años",
-    content: "Ayuda: Mi croissant se abre durante el horneado. Uso mantequilla 82% grasa y temp de masa 18°C para el laminado. ¿Qué puede estar pasando?",
-    images: [],
-    isHelpRequest: true,
-    postType: "ayuda",
-    reactions: [
-      { type: "like", count: 12, userReacted: false },
-      { type: "fire", count: 0, userReacted: false },
-      { type: "bread", count: 3, userReacted: false },
-      { type: "clap", count: 0, userReacted: false },
-    ],
-    comments: [
-      {
-        id: "c2",
-        authorId: "user-4",
-        authorName: "Ana Panadera",
-        authorAvatar: "https://i.pravatar.cc/150?u=ana",
-        content: "Revisa el sellado de los bordes al enrollar. También puede ser que la mantequilla esté muy fría.",
-        likes: 7,
-        createdAt: new Date(Date.now() - 1800000).toISOString(),
-      },
-    ],
-    createdAt: new Date(Date.now() - 14400000).toISOString(),
-  },
-];
+const initialPosts: FeedPost[] = [];
 
 const initialCommunityFormulas: CommunityFormula[] = [
   {
@@ -360,42 +308,19 @@ const initialCommunityFormulas: CommunityFormula[] = [
   },
 ];
 
-const initialPriceHistory: PriceHistoryEntry[] = [
-  { id: "ph-1", ingredientName: "Harina de fuerza", costPerKg: 1.65, date: new Date(Date.now() - 86400000 * 60).toISOString() },
-  { id: "ph-2", ingredientName: "Harina de fuerza", costPerKg: 1.72, date: new Date(Date.now() - 86400000 * 30).toISOString() },
-  { id: "ph-3", ingredientName: "Harina de fuerza", costPerKg: 1.80, date: new Date().toISOString() },
-  { id: "ph-4", ingredientName: "Mantequilla", costPerKg: 6.00, date: new Date(Date.now() - 86400000 * 60).toISOString() },
-  { id: "ph-5", ingredientName: "Mantequilla", costPerKg: 6.30, date: new Date(Date.now() - 86400000 * 30).toISOString() },
-  { id: "ph-6", ingredientName: "Mantequilla", costPerKg: 6.50, date: new Date().toISOString() },
-  { id: "ph-7", ingredientName: "Azúcar", costPerKg: 1.05, date: new Date(Date.now() - 86400000 * 45).toISOString() },
-  { id: "ph-8", ingredientName: "Azúcar", costPerKg: 1.10, date: new Date().toISOString() },
-];
+const initialPriceHistory: PriceHistoryEntry[] = [];
 
-const initialNotifications: Notification[] = [
-  {
-    id: "n1",
-    type: "follow",
-    fromUserId: "user-3",
-    fromUserName: "Carlos Artesano",
-    fromUserAvatar: "https://i.pravatar.cc/150?u=carlos",
-    message: "comenzó a seguirte",
-    read: false,
-    createdAt: new Date(Date.now() - 3600000).toISOString(),
-  },
-  {
-    id: "n2",
-    type: "reaction",
-    fromUserId: "user-2",
-    fromUserName: "María Repostera",
-    fromUserAvatar: "https://i.pravatar.cc/150?u=maria",
-    message: "reaccionó a tu publicación",
-    targetId: "p1",
-    read: false,
-    createdAt: new Date(Date.now() - 7200000).toISOString(),
-  },
-];
+const initialNotifications: Notification[] = [];
 
 // Precio de un paquete tal como se compra
+export interface WaterInputs {
+  dough: string;
+  room: string;
+  flour: string;
+  friction: string;
+  tap: string;
+}
+
 export interface PackagePrice {
   price: string;
   grams: string;
@@ -545,6 +470,30 @@ export const useAppStore = create<AppState>()(
           productionPlan: state.productionPlan.filter((p) => p.id !== id),
         })),
 
+      stock: {},
+      setStock: (key, grams) => set((state) => ({ stock: { ...state.stock, [key]: grams } })),
+      consumeStock: (item) => {
+        const stock = { ...get().stock };
+        const consumed: Record<string, number> = {};
+        for (const need of ingredientNeeds([item], get().formulas)) {
+          const have = parseFloat(stock[need.key] ?? "") || 0;
+          if (have <= 0) continue;
+          const used = Math.min(have, need.grams);
+          consumed[need.key] = used;
+          stock[need.key] = String(Math.round((have - used) * 10) / 10);
+        }
+        set({ stock });
+        return consumed;
+      },
+      restoreStock: (consumed) => {
+        const stock = { ...get().stock };
+        for (const [key, grams] of Object.entries(consumed)) {
+          stock[key] = String(Math.round(((parseFloat(stock[key] ?? "") || 0) + grams) * 10) / 10);
+        }
+        set({ stock });
+      },
+      waterInputs: { dough: "24", room: "", flour: "", friction: "6", tap: "" },
+      setWaterInputs: (patch) => set((state) => ({ waterInputs: { ...state.waterInputs, ...patch } })),
       ingredientPrices: {},
       setIngredientPrice: (name, price) =>
         set((state) => ({
@@ -624,6 +573,10 @@ export const useAppStore = create<AppState>()(
           ...current,
           ...saved,
           userProfile: cleanProfile(saved.userProfile ?? current.userProfile),
+          // Versiones anteriores traían publicaciones, avisos y precios inventados
+          posts: (saved.posts ?? current.posts).filter((p) => !/^p[12]$/.test(p.id)),
+          notifications: (saved.notifications ?? current.notifications).filter((n) => !/^n[12]$/.test(n.id)),
+          priceHistory: (saved.priceHistory ?? current.priceHistory).filter((e) => !/^ph-[1-8]$/.test(e.id)),
         };
       },
       partialize: (state) => ({
@@ -638,6 +591,8 @@ export const useAppStore = create<AppState>()(
         productionPlan: state.productionPlan,
         priceHistory: state.priceHistory,
         ingredientPrices: state.ingredientPrices,
+        stock: state.stock,
+        waterInputs: state.waterInputs,
         labCosts: state.labCosts,
         productionHistory: state.productionHistory,
         communityFormulas: state.communityFormulas,

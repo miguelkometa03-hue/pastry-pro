@@ -22,6 +22,7 @@ import { showAlert } from "@/utils/alert";
 
 import Colors from "@/constants/colors";
 import { formatCurrency } from "@/constants/appConfig";
+import ProLock, { useIsPro } from "@/components/ProLock";
 import useAppStore from "@/store/useAppStore";
 import type { PriceHistoryEntry } from "@/types";
 
@@ -31,7 +32,7 @@ function formatDate(dateStr: string): string {
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
-export default function PriceHistoryScreen() {
+function PriceHistoryScreen() {
   const router = useRouter();
   const { priceHistory, addPriceEntry, productionHistory, currency } = useAppStore();
 
@@ -612,3 +613,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
   },
 });
+
+export default function PriceHistoryGate() {
+  const router = useRouter();
+  const isPro = useIsPro();
+  if (isPro) return <PriceHistoryScreen />;
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.light.background, padding: 20 }}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <TouchableOpacity onPress={() => router.back()} style={{ paddingVertical: 12 }}>
+        <Text style={{ color: Colors.light.primary, fontWeight: "700" }}>← Volver</Text>
+      </TouchableOpacity>
+      <ProLock title="Historial de precios" text="Sigue cómo cambian los precios de tus ingredientes." />
+    </SafeAreaView>
+  );
+}

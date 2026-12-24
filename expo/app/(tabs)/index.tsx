@@ -22,6 +22,7 @@ import {
   Switch,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import ProLock, { useIsPro } from "@/components/ProLock";
 import IngredientCatalog from "@/components/IngredientCatalog";
 import {
   BookOpen,
@@ -43,7 +44,7 @@ import {
 } from "lucide-react-native";
 import { impactAsync, notificationAsync } from "@/utils/haptics";
 import { showAlert } from "@/utils/alert";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 
 import Colors from "@/constants/colors";
 import { formatCurrency, formatCurrencyPerKg } from "@/constants/appConfig";
@@ -136,6 +137,8 @@ export default function CalculatorScreen() {
     return calculateFormula(area, pricedIngredients, piecesNum, rawWeightPerPiece);
   }, [area, pricedIngredients, piecesNum, rawWeightPerPiece]);
 
+  const isPro = useIsPro();
+  const router = useRouter();
   const laborNum = parseFloat(labCosts.labor) || 0;
   const utilitiesNum = parseFloat(labCosts.utilities) || 0;
   const packagingNum = parseFloat(labCosts.packaging) || 0;
@@ -766,6 +769,7 @@ export default function CalculatorScreen() {
                   </TouchableOpacity>
                 </View>
                 </View>
+                {isPro && (
                 <View style={styles.ingFields}>
                 {(["price", "grams"] as const).map((field) => {
                   const pack = ingredientPrices[priceKey(ing.name)];
@@ -801,6 +805,7 @@ export default function CalculatorScreen() {
                   </Text>
                 </View>
                 </View>
+                )}
               </View>
             ))}
 
@@ -982,7 +987,21 @@ export default function CalculatorScreen() {
             )}
           </View>
 
+          {area === "panaderia" && (
+            <TouchableOpacity
+              style={[styles.addIngBtn, { marginBottom: 14 }]}
+              onPress={() => router.push({ pathname: "/water", params: { water: String(Math.round(result.ingredients.filter((i) => /^agua/i.test(i.name.trim())).reduce((t, i) => t + i.grams, 0))) } } as never)}
+              testID="open-water"
+            >
+              <Droplets size={16} color={Colors.light.primary} />
+              <Text style={styles.addIngText}>Temperatura del agua y hielo</Text>
+            </TouchableOpacity>
+          )}
+
           {/* ── COSTOS Y PRECIO DE VENTA ─────────────────────────────────── */}
+          {!isPro ? (
+            <ProLock title="Costos y precio" text="Calcula cuánto te cuesta cada tanda y a qué precio vender cada pieza." />
+          ) : (
           <View style={styles.sectionCard}>
             <Text style={styles.sectionTitle}>COSTOS Y PRECIO</Text>
             {(
@@ -1030,6 +1049,7 @@ export default function CalculatorScreen() {
               </View>
             ))}
           </View>
+          )}
 
           {/* ── RESULTADO EN VIVO ─────────────────────────────────────────── */}
           {result.totalWeight > 0 && (
@@ -1067,6 +1087,8 @@ export default function CalculatorScreen() {
                     <Text style={styles.statLabel}>Final/pieza</Text>
                   </View>
                 )}
+                {isPro && (
+                <>
                 <View style={styles.statBox}>
                   <Text style={styles.statCurrency}>
                     {formatCurrency(batchCost, currency)}
@@ -1079,6 +1101,8 @@ export default function CalculatorScreen() {
                   </Text>
                   <Text style={styles.statLabel}>Costo/pieza</Text>
                 </View>
+                </>
+                )}
               </View>
 
               <View style={styles.resultTable}>
@@ -1090,9 +1114,9 @@ export default function CalculatorScreen() {
                   <Text style={[styles.rtHead, styles.rtRight, { width: 65 }]}>
                     Gramos
                   </Text>
-                  <Text style={[styles.rtHead, styles.rtRight, { width: 60 }]}>
+                  {isPro && <Text style={[styles.rtHead, styles.rtRight, { width: 60 }]}>
                     Costo
-                  </Text>
+                  </Text>}
                 </View>
                 {result.ingredients.map((ci, idx) => (
                   <View
@@ -1128,7 +1152,7 @@ export default function CalculatorScreen() {
                     >
                       {ci.grams.toFixed(1)}
                     </Text>
-                    <Text
+                    {isPro && <Text
                       style={[
                         styles.rtCell,
                         styles.rtRight,
@@ -1137,7 +1161,7 @@ export default function CalculatorScreen() {
                       ]}
                     >
                       {formatCurrency(ci.cost, currency)}
-                    </Text>
+                    </Text>}
                   </View>
                 ))}
                 <View style={styles.resultTableTotal}>
@@ -1148,7 +1172,7 @@ export default function CalculatorScreen() {
                   <Text style={[styles.rtTotalText, styles.rtRight, { width: 65 }]}>
                     {result.totalWeight.toFixed(0)}g
                   </Text>
-                  <Text
+                  {isPro && <Text
                     style={[
                       styles.rtTotalText,
                       styles.rtRight,
@@ -1157,18 +1181,18 @@ export default function CalculatorScreen() {
                     ]}
                   >
                     {formatCurrency(result.totalCost, currency)}
-                  </Text>
+                  </Text>}
                 </View>
               </View>
 
-              <View style={styles.priceSuggestion}>
+              {isPro && <View style={styles.priceSuggestion}>
                 <Text style={styles.priceSuggestionLabel}>
                   {salePriceNum > 0 ? "Tu precio de venta" : "Precio sugerido"}
                 </Text>
                 <Text style={styles.priceSuggestionValue}>
                   {formatCurrency(finalUnit, currency)} /pieza
                 </Text>
-              </View>
+              </View>}
             </Animated.View>
           )}
 
