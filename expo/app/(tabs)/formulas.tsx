@@ -154,6 +154,7 @@ export default function FormulasScreen() {
 
       <ScrollView
         horizontal
+        style={{ flexGrow: 0 }}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.filtersRow}
       >

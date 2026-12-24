@@ -1,26 +1,54 @@
-​🍯 Leche y Miel (v1) - Laboratorio de Panadería
-​Leche y Miel es una aplicación profesional diseñada para la gestión técnica y financiera de panaderías y pastelerías. A diferencia de un recetario común, esta herramienta utiliza lógica matemática avanzada para calcular porcentajes panaderos, hidratación y costos de producción en tiempo real.
-​🚀 Características Principales
-​Motor de Cálculo Panadero: Utiliza el estándar de la industria donde la harina representa el 100%, facilitando el escalado de recetas.
-​Control de Hidratación: Cálculo automático de la relación líquidos/harinas para asegurar la consistencia de la masa.
-​Gestión de Costos: Desglose detallado del costo por ingrediente, costo total por pieza y sugerencia de precio de venta basada en márgenes de ganancia.
-​Planificador de Producción: Sistema de gestión para organizar piezas, peso total y estado de las tareas (Pendiente/En Proceso) por fecha.
-​Fichas Técnicas: Generación de procesos detallados (amasado, reposo, fermentación, horneado) para estandarizar la calidad.
-​Experiencia PWA: Aplicación web progresiva instalable en dispositivos móviles para uso sin conexión en el taller.
-​🛠️ Tecnologías Utilizadas
-​Framework: Expo / React Native (Web).
-​Lenguaje: TypeScript para un código robusto y sin errores.
-​Arquitectura: PWA (Progressive Web App) optimizada para móviles.
-​📦 Instalación y Desarrollo
-​Para ejecutar este proyecto de forma local:
-1. Clona el repositorio
-git clone https://github.com/miguelkometa03-hue/Leche-y-miel.git
-2. instala las dependencias
-npm install
-3. Inicia el servidor de desarrollo
+# 🥖 Pastry-Pro
+
+Calculadora de formulación para panadería y pastelería: porcentaje panadero, hidratación, costos reales y precio de venta, desde el celular.
+
+**[Abrir en el navegador](https://miguelkometa03-hue.github.io/pastry-pro/)** · **[Descargar APK para Android](https://github.com/miguelkometa03-hue/pastry-pro/releases/latest)**
+
+## Formula y costea
+
+| Formulación | Costos y precio sugerido | Ficha técnica |
+| :---: | :---: | :---: |
+| <img src="screenshots/calcular.png" width="250" alt="Laboratorio de formulación"> | <img src="screenshots/costos.png" width="250" alt="Costos y precio sugerido"> | <img src="screenshots/ficha.png" width="250" alt="Ficha técnica"> |
+
+## Organiza tus recetas
+
+| Mis fórmulas | Catálogo de ingredientes | Importar receta |
+| :---: | :---: | :---: |
+| <img src="screenshots/formulas.png" width="250" alt="Lista de fórmulas"> | <img src="screenshots/catalogo.png" width="250" alt="Catálogo de ingredientes"> | <img src="screenshots/importar.png" width="250" alt="Importar receta"> |
+
+## Club del panadero
+
+<img src="screenshots/club.png" width="250" alt="Gremios de panaderos por país">
+
+## Qué hace
+
+- **Porcentaje panadero** (harina = 100 %) e hidratación en tiempo real, para panadería y pastelería.
+- **Costos con tus precios:** precio y contenido de cada paquete, mano de obra, servicios, empaque y ganancia.
+- **Ficha técnica** con descripción, comentarios del proceso y alérgenos; se descarga en PDF, texto o archivo de receta.
+- **Importar recetas** desde una foto, un PDF, un enlace o texto pegado, con revisión antes de guardar.
+- **Catálogo de ingredientes** y comentarios en cada paso.
+- **Planificador de producción** por fechas.
+- **Perfil editable** con logo y nombre del negocio.
+- **Gremios de panaderos** según tu país.
+
+Los valores de las capturas son de ejemplo.
+
+## Instalar en Android
+
+1. Descarga `Pastry-Pro.apk` desde [Releases](https://github.com/miguelkometa03-hue/pastry-pro/releases/latest).
+2. Ábrelo y permite la instalación desde esa fuente.
+
+## Desarrollo
+
+```bash
+git clone https://github.com/miguelkometa03-hue/pastry-pro.git
+cd pastry-pro/expo
+npm install --legacy-peer-deps
 npx expo start
-4. Para generar la versión web instalable
-npx expo export:web
-📝 Notas de Versión
-​La versión actual incluye la configuración final de manifiesto y service workers para un rendimiento profesional en navegadores móviles.
-​Desarrollado por Miguel Ángel Digital.
+```
+
+Versión web estática: `npx expo export --platform web`
+
+Hecha con Expo (React Native) y TypeScript. Cada cambio en `main` publica la web en GitHub Pages; los cambios en `expo/` generan además una APK nueva.
+
+Desarrollado por Miguel Ángel Digital.
