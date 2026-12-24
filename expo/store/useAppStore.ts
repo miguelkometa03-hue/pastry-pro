@@ -104,37 +104,34 @@ interface AppState {
 const defaultProfile: UserProfile = {
   id: "user-1",
   name: "Panadero",
-  email: "user@lecheymiel.app",
-  avatar: "https://i.pravatar.cc/150?u=juan",
-  bio: "Panadero artesanal apasionado por la fermentación natural",
-  specialty: "Panadería Artesanal",
-  location: "Mi ciudad",
-  phone: "",
-  website: "",
-  professionalTitle: "Maestro Panadero",
-  yearsExperience: 5,
-  certifications: ["Panadería Artesanal", "Masa Madre"],
-  portfolio: [
-    {
-      id: "p1",
-      imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400",
-      title: "Baguettes artesanales",
-      description: "Fermentación de 48h con masa madre",
-      createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
-    },
-    {
-      id: "p2",
-      imageUrl: "https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=400",
-      title: "Pan de masa madre",
-      description: "Corteza caramelizada perfecta",
-      createdAt: new Date(Date.now() - 86400000 * 3).toISOString(),
-    },
-  ],
+  email: "",
+  certifications: [],
+  portfolio: [],
   socialLinks: [],
   subscription: "free",
-  followers: ["user-2", "user-3"],
-  following: ["user-2", "user-4"],
+  followers: [],
+  following: [],
   createdAt: new Date().toISOString(),
+};
+
+// Quita los datos de ejemplo que traían las versiones anteriores
+const cleanProfile = (p: UserProfile): UserProfile => {
+  if (!p.avatar?.includes("pravatar.cc")) return p;
+  const keep = <T,>(value: T, sample: T) => (value === sample ? undefined : value);
+  return {
+    ...p,
+    avatar: undefined,
+    bio: keep(p.bio, "Panadero artesanal apasionado por la fermentación natural"),
+    specialty: keep(p.specialty, "Panadería Artesanal"),
+    location: keep(p.location, "Mi ciudad"),
+    professionalTitle: keep(p.professionalTitle, "Maestro Panadero"),
+    yearsExperience: keep(p.yearsExperience, 5),
+    email: "",
+    certifications: [],
+    portfolio: [],
+    followers: [],
+    following: [],
+  };
 };
 
 const initialFormulas: SavedFormula[] = [
@@ -621,6 +618,14 @@ export const useAppStore = create<AppState>()(
     {
       name: "leche-y-miel-v5",
       storage: createJSONStorage(() => AsyncStorage),
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<AppState>;
+        return {
+          ...current,
+          ...saved,
+          userProfile: cleanProfile(saved.userProfile ?? current.userProfile),
+        };
+      },
       partialize: (state) => ({
         formulas: state.formulas,
         userProfile: state.userProfile,

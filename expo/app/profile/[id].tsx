@@ -24,6 +24,8 @@ import {
   ChevronRight,
 } from "lucide-react-native";
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
+import * as ImagePicker from "expo-image-picker";
+import { COUNTRIES } from "@/constants/countries";
 import { notificationAsync } from "@/utils/haptics";
 import { showAlert } from "@/utils/alert";
 
@@ -40,13 +42,15 @@ export default function ProfileScreen() {
   const [editing, setEditing] = useState(false);
   const [editData, setEditData] = useState({
     name: userProfile.name,
+    businessName: userProfile.businessName ?? "",
+    country: userProfile.country ?? "",
     professionalTitle: userProfile.professionalTitle ?? "",
     bio: userProfile.bio ?? "",
     location: userProfile.location ?? "",
     phone: userProfile.phone ?? "",
     website: userProfile.website ?? "",
     specialty: userProfile.specialty ?? "",
-    yearsExperience: String(userProfile.yearsExperience ?? 0),
+    yearsExperience: String(userProfile.yearsExperience ?? ""),
   });
 
   const profile = isOwnProfile ? userProfile : null;
@@ -58,16 +62,36 @@ export default function ProfileScreen() {
   );
   const userFormulasCount = isOwnProfile ? formulas.length : 0;
 
+  const handlePickLogo = useCallback(async () => {
+    const picked = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.4,
+      base64: true,
+    });
+    const asset = picked.canceled ? undefined : picked.assets[0];
+    if (!asset) return;
+    // Se guarda dentro de la app (también sirve para el PDF)
+    updateProfile({
+      avatar: asset.base64
+        ? `data:${asset.mimeType ?? "image/jpeg"};base64,${asset.base64}`
+        : asset.uri,
+    });
+  }, [updateProfile]);
+
   const handleStartEdit = useCallback(() => {
     setEditData({
       name: userProfile.name,
+      businessName: userProfile.businessName ?? "",
+      country: userProfile.country ?? "",
       professionalTitle: userProfile.professionalTitle ?? "",
       bio: userProfile.bio ?? "",
       location: userProfile.location ?? "",
       phone: userProfile.phone ?? "",
       website: userProfile.website ?? "",
       specialty: userProfile.specialty ?? "",
-      yearsExperience: String(userProfile.yearsExperience ?? 0),
+      yearsExperience: String(userProfile.yearsExperience ?? ""),
     });
     setEditing(true);
   }, [userProfile]);
@@ -80,6 +104,8 @@ export default function ProfileScreen() {
     void notificationAsync("Success");
     updateProfile({
       name: editData.name.trim(),
+      businessName: editData.businessName.trim() || undefined,
+      country: editData.country || undefined,
       professionalTitle: editData.professionalTitle.trim() || undefined,
       bio: editData.bio.trim() || undefined,
       location: editData.location.trim() || undefined,
@@ -148,6 +174,34 @@ export default function ProfileScreen() {
 
             {editing ? (
               <View style={styles.editSection}>
+                <TouchableOpacity style={styles.logoBtn} onPress={handlePickLogo} testID="pick-logo">
+                  <Text style={styles.logoBtnText}>Elegir logo o foto</Text>
+                </TouchableOpacity>
+                <View style={styles.editField}>
+                  <Text style={styles.editLabel}>Nombre del negocio</Text>
+                  <TextInput
+                    style={styles.editInput}
+                    value={editData.businessName}
+                    onChangeText={(v) => setEditData((prev) => ({ ...prev, businessName: v }))}
+                    placeholder="Ej: Panadería La Espiga"
+                    placeholderTextColor={Colors.light.textMuted}
+                    testID="business-name"
+                  />
+                </View>
+                <View style={styles.editField}>
+                  <Text style={styles.editLabel}>País</Text>
+                  <View style={styles.countryRow}>
+                    {COUNTRIES.map((c) => (
+                      <TouchableOpacity
+                        key={c}
+                        style={[styles.countryChip, editData.country === c && styles.countryChipOn]}
+                        onPress={() => setEditData((prev) => ({ ...prev, country: c }))}
+                      >
+                        <Text style={[styles.countryText, editData.country === c && styles.countryTextOn]}>{c}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
                 <View style={styles.editField}>
                   <Text style={styles.editLabel}>Nombre</Text>
                   <TextInput
@@ -237,11 +291,16 @@ export default function ProfileScreen() {
             ) : (
               <>
                 <Text style={styles.profileName}>{displayName}</Text>
+                {!!(profile?.businessName || profile?.country) && (
+                  <Text style={styles.profileBio}>
+                    {[profile.businessName, profile.country].filter(Boolean).join(" · ")}
+                  </Text>
+                )}
                 {profile?.professionalTitle && (
                   <View style={styles.titleRow}>
                     <Briefcase size={14} color={Colors.light.primary} />
                     <Text style={styles.profileTitle}>{profile.professionalTitle}</Text>
-                    {profile.yearsExperience && profile.yearsExperience > 0 && (
+                    {!!profile.yearsExperience && (
                       <Text style={styles.profileExp}>
                         · {profile.yearsExperience} años
                       </Text>
@@ -407,6 +466,13 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
+  logoBtn: { alignSelf: "center", paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: Colors.light.primary },
+  logoBtnText: { color: Colors.light.primary, fontWeight: "700" as const },
+  countryRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  countryChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, borderWidth: 1, borderColor: Colors.light.border },
+  countryChipOn: { backgroundColor: Colors.light.primary, borderColor: Colors.light.primary },
+  countryText: { fontSize: 13, color: Colors.light.text },
+  countryTextOn: { color: Colors.light.textInverse },
   container: {
     flex: 1,
     backgroundColor: Colors.light.background,

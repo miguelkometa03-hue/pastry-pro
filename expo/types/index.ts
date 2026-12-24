@@ -19,6 +19,8 @@ export interface UserProfile {
   bio?: string;
   specialty?: string;
   location?: string;
+  businessName?: string;
+  country?: string;
   phone?: string;
   website?: string;
   professionalTitle?: string;

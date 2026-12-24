@@ -234,7 +234,7 @@ export default function SettingsScreen() {
             <View style={styles.aboutLogo}>
               <FlaskConical size={28} color={Colors.light.primary} />
             </View>
-            <Text style={styles.aboutName}>Leche y Miel</Text>
+            <Text style={styles.aboutName}>Pastry-Pro</Text>
             <Text style={styles.aboutVersion}>v2.0.0</Text>
             <Text style={styles.aboutDesc}>
               Herramienta profesional de formulación para panaderos y pasteleros.
