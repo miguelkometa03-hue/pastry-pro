@@ -16,22 +16,29 @@ Calculadora de formulación para panadería y pastelería: porcentaje panadero, 
 | :---: | :---: | :---: |
 | <img src="screenshots/formulas.png" width="250" alt="Lista de fórmulas"> | <img src="screenshots/catalogo.png" width="250" alt="Catálogo de ingredientes"> | <img src="screenshots/importar.png" width="250" alt="Importar receta"> |
 
-## Club del panadero
+## Produce y ajusta
 
-<img src="screenshots/club.png" width="250" alt="Gremios de panaderos por país">
+| Agua y hielo | Materia prima | Club del panadero |
+| :---: | :---: | :---: |
+| <img src="screenshots/agua.png" width="250" alt="Cálculo de agua y hielo"> | <img src="screenshots/materia.png" width="250" alt="Materia prima e inventario"> | <img src="screenshots/club.png" width="250" alt="Gremios de panaderos por país"> |
 
-## Qué hace
+## Revisión con IA (Pro)
 
-- **Porcentaje panadero** (harina = 100 %) e hidratación en tiempo real, para panadería y pastelería.
-- **Costos con tus precios:** precio y contenido de cada paquete, mano de obra, servicios, empaque y ganancia.
-- **Ficha técnica** con descripción, comentarios del proceso y alérgenos; se descarga en PDF, texto o archivo de receta.
-- **Importar recetas** desde una foto, un PDF, un enlace o texto pegado, con revisión antes de guardar.
-- **Catálogo de ingredientes** y comentarios en cada paso.
-- **Planificador de producción** por fechas.
-- **Perfil editable** con logo y nombre del negocio.
-- **Gremios de panaderos** según tu país.
+<img src="screenshots/ia.png" width="250" alt="Revisión de recetas con IA">
 
-Los valores de las capturas son de ejemplo.
+La imagen muestra una respuesta de prueba. Para usarla necesitas tu propia clave de Gemini.
+
+## Planes
+
+| Básico (gratis) | Pro (prueba gratis por ahora) |
+| --- | --- |
+| Formulación e hidratación | Costos y precio de venta |
+| Guardar, importar y descargar recetas | Historial de precios |
+| Agua y hielo según la temperatura | Revisión de recetas y fotos con IA |
+| Producción, materia prima e inventario | |
+| Ficha técnica, alérgenos y gremios por país | |
+
+Los valores de las capturas son de ejemplo. Consulta la [política de privacidad](https://miguelkometa03-hue.github.io/pastry-pro/privacidad.html).
 
 ## Instalar en Android
 
