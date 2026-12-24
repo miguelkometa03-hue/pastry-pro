@@ -38,7 +38,7 @@ export default function BakerClubs() {
 }
 
 const styles = StyleSheet.create({
-  card: { margin: 12, padding: 14, gap: 8, borderRadius: 16, borderWidth: 1, borderColor: Colors.light.border, backgroundColor: Colors.light.card },
+  card: { marginBottom: 14, padding: 14, gap: 8, borderRadius: 16, borderWidth: 1, borderColor: Colors.light.border, backgroundColor: Colors.light.card },
   title: { fontSize: 12, fontWeight: "700", letterSpacing: 1, color: Colors.light.primary },
   club: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: Colors.light.border },
   name: { fontSize: 15, fontWeight: "700", color: Colors.light.text },
