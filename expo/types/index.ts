@@ -72,6 +72,8 @@ export interface SavedFormula {
   utilities?: number;
   packaging?: number;
   salePrice?: number;
+  allergens?: string[];
+  notes?: string;
   isFavorite: boolean;
   isPublic: boolean;
   tags: string[];

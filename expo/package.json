@@ -42,7 +42,11 @@
     "react-native-screens": "~4.16.0",
     "react-native-svg": "15.12.1",
     "react-native-web": "^0.21.0",
-    "zustand": "^5.0.2"
+    "zustand": "^5.0.2",
+    "expo-document-picker": "~14.0.8",
+    "expo-file-system": "~19.0.24",
+    "expo-print": "~15.0.8",
+    "expo-sharing": "~14.0.8"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

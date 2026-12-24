@@ -29,6 +29,8 @@ import { showAlert } from "@/utils/alert";
 import Colors from "@/constants/colors";
 import { formatCurrency } from "@/constants/appConfig";
 import useAppStore from "@/store/useAppStore";
+import { pickTextFile } from "@/utils/files";
+import { parseRecipe } from "@/utils/recipeFile";
 
 type FilterType = "todas" | "panaderia" | "pasteleria" | "favoritas";
 
@@ -60,6 +62,23 @@ export default function FormulasScreen() {
     }),
     [formulas]
   );
+
+  const addFormula = useAppStore((s) => s.addFormula);
+  const handleImport = useCallback(async () => {
+    try {
+      const text = await pickTextFile();
+      if (text === null) return;
+      const recipe = parseRecipe(text);
+      if (!recipe) {
+        showAlert("Archivo no válido", "Elige un archivo de receta (.json) descargado desde Pastry-Pro.");
+        return;
+      }
+      addFormula(recipe);
+      showAlert("Receta cargada", recipe.name);
+    } catch {
+      showAlert("No se pudo leer el archivo", "Inténtalo de nuevo.");
+    }
+  }, [addFormula]);
 
   const handleDelete = useCallback(
     (id: string, name: string) => {
@@ -111,9 +130,10 @@ export default function FormulasScreen() {
           <Text style={styles.title}>Mis Fórmulas</Text>
           <Text style={styles.subtitle}>{formulas.length} guardadas</Text>
         </View>
-        <View style={styles.headerBadge}>
+        <TouchableOpacity style={styles.importBtn} onPress={handleImport} testID="import-recipe">
           <BookOpen size={16} color={Colors.light.primary} />
-        </View>
+          <Text style={styles.importText}>Cargar receta</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.searchBar}>
@@ -318,6 +338,18 @@ export default function FormulasScreen() {
 }
 
 const styles = StyleSheet.create({
+  importBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.light.border,
+    backgroundColor: Colors.light.card,
+  },
+  importText: { fontSize: 13, fontWeight: "600" as const, color: Colors.light.primary },
   container: {
     flex: 1,
     backgroundColor: Colors.light.background,
