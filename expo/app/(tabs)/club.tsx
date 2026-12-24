@@ -33,6 +33,7 @@ import { impactAsync } from "@/utils/haptics";
 
 import Colors from "@/constants/colors";
 import useAppStore from "@/store/useAppStore";
+import BakerClubs from "@/components/BakerClubs";
 import type { FeedPost, ReactionType } from "@/types";
 
 type PostType = "trabajo" | "ayuda" | "logro" | "receta";
@@ -173,6 +174,8 @@ export default function ClubScreen() {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
+          <BakerClubs />
+
           <TouchableOpacity
             style={styles.profileCard}
             onPress={() => router.push("/profile/me" as never)}
