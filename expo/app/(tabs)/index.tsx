@@ -22,7 +22,9 @@ import {
   Switch,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import IngredientCatalog from "@/components/IngredientCatalog";
 import {
+  BookOpen,
   Wheat,
   CakeSlice,
   Plus,
@@ -259,6 +261,19 @@ export default function CalculatorScreen() {
   const handleAddIngredient = useCallback(() => {
     void impactAsync("Light");
     setIngredients((prev) => [...prev, createDefaultIngredient(area)]);
+  }, [area]);
+
+  const [showCatalog, setShowCatalog] = useState(false);
+
+  // Agrega desde el catálogo; aprovecha una fila vacía si la hay
+  const handlePickIngredient = useCallback((name: string, type: "f" | "l" | "o") => {
+    void impactAsync("Light");
+    const data = { name, isFlour: type === "f", isLiquid: type === "l" };
+    setIngredients((prev) =>
+      prev.some((i) => !i.name.trim())
+        ? prev.map((i) => (i === prev.find((x) => !x.name.trim()) ? { ...i, ...data } : i))
+        : [...prev, { ...createDefaultIngredient(area), ...data }]
+    );
   }, [area]);
 
   const handleRemoveIngredient = useCallback((id: string) => {
@@ -798,6 +813,17 @@ export default function CalculatorScreen() {
               <Text style={styles.addIngText}>Agregar ingrediente</Text>
             </TouchableOpacity>
 
+            <TouchableOpacity style={styles.addIngBtn} onPress={() => setShowCatalog(true)} testID="open-catalog">
+              <BookOpen size={16} color={Colors.light.primary} />
+              <Text style={styles.addIngText}>Elegir del catálogo</Text>
+            </TouchableOpacity>
+            <IngredientCatalog
+              visible={showCatalog}
+              used={ingredients.map((i) => i.name)}
+              onPick={handlePickIngredient}
+              onClose={() => setShowCatalog(false)}
+            />
+
             {area === "panaderia" && (
               <Text style={styles.typeHint}>
                 Toca tipo: H = Harina, L = Líquido. Mantén presionado → Líquido.{"\n"}
@@ -1188,6 +1214,15 @@ export default function CalculatorScreen() {
                       placeholder="Descripción del paso..."
                       placeholderTextColor={Colors.light.textMuted}
                       multiline
+                    />
+                    <TextInput
+                      style={[styles.stepDescInput, styles.stepComment]}
+                      value={step.comment ?? ""}
+                      onChangeText={(v) => handleUpdateStep(step.id, "comment", v)}
+                      placeholder="Comentario (punto de la masa, truco...)"
+                      placeholderTextColor={Colors.light.textMuted}
+                      multiline
+                      testID="step-comment"
                     />
                     <View style={styles.stepMetaRow}>
                       <View style={styles.stepMetaInput}>
@@ -1931,6 +1966,11 @@ const styles = StyleSheet.create({
     color: Colors.light.success,
   },
   // ── Proceso ───────────────────────────────────────────────────────────────
+  stepComment: {
+    fontSize: 13,
+    fontStyle: "italic",
+    color: Colors.light.textSecondary,
+  },
   stepsToggle: {
     flexDirection: "row",
     justifyContent: "space-between",

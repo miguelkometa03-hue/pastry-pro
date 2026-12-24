@@ -40,6 +40,7 @@ export function parseRecipe(text: string): SavedFormula | null {
       steps: list(r.steps).map((s, n) => ({
         id: str(s.id) || `${id}-s${n}`,
         description: str(s.description),
+        comment: str(s.comment),
         duration: num(s.duration),
         temperature: num(s.temperature) || undefined,
       })),

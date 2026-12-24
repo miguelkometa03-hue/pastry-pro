@@ -99,7 +99,7 @@ export default function FichaDetailScreen() {
 
     const stepsText = formula.steps.length > 0
       ? "\n\nProceso:\n" + formula.steps.map((s, idx) =>
-        `  ${idx + 1}. ${s.description}${s.duration > 0 ? ` (${formatDuration(s.duration)})` : ""}${s.temperature ? ` ${s.temperature}°C` : ""}`
+        `  ${idx + 1}. ${s.description}${s.duration > 0 ? ` (${formatDuration(s.duration)})` : ""}${s.temperature ? ` ${s.temperature}°C` : ""}${s.comment ? `\n     Nota: ${s.comment}` : ""}`
       ).join("\n")
       : "";
 
@@ -132,7 +132,7 @@ export default function FichaDetailScreen() {
     const stepsRows = formula.steps
       .map(
         (s, idx) =>
-          `<tr><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;width:30px;text-align:center;"><span style="background:#A8641A20;color:#A8641A;padding:2px 8px;border-radius:10px;font-weight:700;font-size:12px;">${idx + 1}</span></td><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;">${escapeHtml(s.description)}</td><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;text-align:right;color:#5C554D;white-space:nowrap;">${s.duration > 0 ? formatDuration(s.duration) : "—"}</td><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;text-align:right;color:#FBBF24;white-space:nowrap;">${s.temperature ? s.temperature + "°C" : "—"}</td></tr>`
+          `<tr><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;width:30px;text-align:center;"><span style="background:#A8641A20;color:#A8641A;padding:2px 8px;border-radius:10px;font-weight:700;font-size:12px;">${idx + 1}</span></td><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;">${escapeHtml(s.description)}${s.comment ? `<br><em style="color:#5C554D;">${escapeHtml(s.comment)}</em>` : ""}</td><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;text-align:right;color:#5C554D;white-space:nowrap;">${s.duration > 0 ? formatDuration(s.duration) : "—"}</td><td style="padding:8px 12px;border-bottom:1px solid #D9D5CF;text-align:right;color:#FBBF24;white-space:nowrap;">${s.temperature ? s.temperature + "°C" : "—"}</td></tr>`
       )
       .join("");
 
@@ -555,6 +555,7 @@ export default function FichaDetailScreen() {
                         <Text style={styles.stepDesc}>
                           {step.description}
                         </Text>
+                        {!!step.comment && <Text style={styles.stepNote}>{step.comment}</Text>}
                         <View style={styles.stepMeta}>
                           {step.duration > 0 && (
                             <>
@@ -830,6 +831,7 @@ export default function FichaDetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  stepNote: { fontSize: 12, fontStyle: "italic", color: Colors.light.textSecondary, marginBottom: 4 },
   extraCard: {
     marginHorizontal: 16,
     marginTop: 16,

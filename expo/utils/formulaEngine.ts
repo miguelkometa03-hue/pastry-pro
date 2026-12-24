@@ -231,6 +231,7 @@ export function createWaterIngredient(): FormulaIngredient {
 }
 
 export interface ProcessStep {
+  comment?: string;
   id: string;
   description: string;
   duration: number;

@@ -97,6 +97,7 @@ export interface SavedStep {
   description: string;
   duration: number;
   temperature?: number;
+  comment?: string;
 }
 
 export interface User {
