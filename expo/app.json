@@ -6,12 +6,12 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "rork-app",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0D0D0D"
+      "backgroundColor": "#F6F5F3"
     },
     "ios": {
       "supportsTablet": false,
@@ -30,8 +30,8 @@
       "shortName": "LecheyMiel",
       "description": "Herramienta profesional de formulación para panaderos y pasteleros",
       "lang": "es",
-      "themeColor": "#0D0D0D",
-      "backgroundColor": "#0D0D0D",
+      "themeColor": "#F6F5F3",
+      "backgroundColor": "#F6F5F3",
       "display": "standalone",
       "orientation": "portrait",
       "startUrl": "/",
@@ -48,7 +48,8 @@
       "expo-web-browser"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "baseUrl": "/pastry-pro"
     }
   }
 }

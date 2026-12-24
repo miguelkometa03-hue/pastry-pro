@@ -82,6 +82,8 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.light.border,
     elevation: 0,
     shadowOpacity: 0,
+    height: 64,
+    paddingBottom: 6,
   },
   tabLabel: {
     fontSize: 10,

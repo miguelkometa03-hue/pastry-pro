@@ -495,13 +495,6 @@ const hidratacionReal = calcularHidratacionReal();
 
   const currencyLabel = formatCurrencyPerKg(currency);
 
-  // ── FIX #8: Anchos responsivos ───────────────────────────────────────────
-  const isSmallScreen = Platform.OS === "web";
-  const colPercent = isSmallScreen ? 85 : 95;
-  const colCost = isSmallScreen ? 65 : 75;
-  const colType = isSmallScreen ? 32 : 36;
-  const colDelete = isSmallScreen ? 24 : 28;
-
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
       <KeyboardAvoidingView
@@ -660,33 +653,29 @@ const hidratacionReal = calcularHidratacionReal();
               </Text>
             </View>
 
-            <View style={styles.ingTableHeader}>
-              <Text style={[styles.ingColHeader, { flex: 1 }]}>
-                Ingrediente
-              </Text>
-              <Text style={[styles.ingColHeader, styles.ingColCenter, { width: colPercent }]}>
-                % / g
-              </Text>
-              <Text style={[styles.ingColHeader, styles.ingColCenter, { width: colType }]}>
-                Tipo
-              </Text>
-              <Text style={[styles.ingColHeader, styles.ingColCenter, { width: colCost }]}>
-                {currencyLabel}
-              </Text>
-              <View style={{ width: colDelete }} />
-            </View>
-
-            {ingredients.map((ing, idx) => (
-              <View key={ing.id} style={[styles.ingRow, idx % 2 === 0 && styles.ingRowAlt]}>
+            {ingredients.map((ing) => (
+              <View key={ing.id} style={styles.ingRow}>
                 {/* FIX #3: Sin inputMode en nombre (es texto) */}
+                <View style={styles.ingNameLine}>
                 <TextInput
-                  style={[styles.ingNameInput, { flex: 1 }]}
+                  style={styles.ingNameInput}
                   value={ing.name}
                   onChangeText={(v) => handleUpdateIngredient(ing.id, "name", v)}
                   placeholder="Nombre"
                   placeholderTextColor={Colors.light.textMuted}
                 />
-                <View style={[styles.dualInputWrap, { width: colPercent }]}>
+                <TouchableOpacity
+                  style={styles.ingDeleteBtn}
+                  onPress={() => handleRemoveIngredient(ing.id)}
+                  accessibilityLabel="Eliminar ingrediente"
+                >
+                  <Trash2 size={18} color={Colors.light.error} />
+                </TouchableOpacity>
+                </View>
+                <View style={styles.ingFields}>
+                <View style={styles.ingField}>
+                <Text style={styles.ingColHeader}>{ing.inputMode === "grams" ? "Gramos" : "Porcentaje"}</Text>
+                <View style={styles.dualInputWrap}>
                   {/* FIX #3: inputMode="decimal" para web */}
                   <TextInput
                     style={styles.ingNumInput}
@@ -719,7 +708,9 @@ const hidratacionReal = calcularHidratacionReal();
 
                   </TouchableOpacity>
                 </View>
-                <View style={[styles.ingTypeCol, { width: colType }]}>
+                </View>
+                <View style={styles.ingTypeCol}>
+                <Text style={styles.ingColHeader}>Tipo</Text>
                   <TouchableOpacity
                     style={[
                       styles.typeBadge,
@@ -754,9 +745,10 @@ const hidratacionReal = calcularHidratacionReal();
                     </Text>
                   </TouchableOpacity>
                 </View>
-                {/* FIX #3: inputMode="decimal" en costo */}
+                <View style={styles.ingField}>
+                <Text style={styles.ingColHeader}>{currencyLabel}</Text>
                 <TextInput
-                  style={[styles.ingNumInput, styles.costInput, { width: colCost }]}
+                  style={[styles.ingNumInput, styles.costInput]}
                   value={ing.costPerKg > 0 ? formatDecimal(ing.costPerKg) : ""}
                   onChangeText={(v) =>
                     handleUpdateIngredient(ing.id, "costPerKg", sanitizeDecimal(v))
@@ -766,13 +758,8 @@ const hidratacionReal = calcularHidratacionReal();
                   keyboardType="decimal-pad"
                   inputMode="decimal"
                 />
-                <TouchableOpacity
-                  style={[styles.ingDeleteBtn, { width: colDelete }]}
-                  onPress={() => handleRemoveIngredient(ing.id)}
-                  hitSlop={6}
-                >
-                  <Trash2 size={14} color={Colors.light.error} />
-                </TouchableOpacity>
+                </View>
+                </View>
               </View>
             ))}
 
@@ -1424,11 +1411,25 @@ const styles = StyleSheet.create({
   ingColCenter: {
     textAlign: "center",
   },
-  ingRow: {
+  ingNameLine: {
     flexDirection: "row",
     alignItems: "center",
-    paddingVertical: 6,
     gap: 4,
+  },
+  ingFields: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  ingField: {
+    flex: 1,
+    minWidth: 0,
+    gap: 4,
+  },
+  ingRow: {
+    paddingVertical: 10,
+    gap: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.light.border,
   },
   ingRowAlt: {
     backgroundColor: Colors.light.backgroundSecondary,
@@ -1437,10 +1438,11 @@ const styles = StyleSheet.create({
     borderRadius: 0,
   },
   ingNameInput: {
+    flex: 1,
+    minWidth: 0,
     fontSize: 16,
     color: Colors.light.text,
-    fontWeight: "500" as const,
-    paddingVertical: 10,
+    fontWeight: "600" as const,
     paddingHorizontal: 12,
     minHeight: 44,
     borderWidth: 1,
@@ -1451,34 +1453,37 @@ const styles = StyleSheet.create({
   dualInputWrap: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: Colors.light.backgroundTertiary,
+    backgroundColor: Colors.light.card,
     borderRadius: 12,
     borderWidth: 1,
+    borderColor: Colors.light.border,
+    height: 44,
   },
   ingNumInput: {
     flex: 1,
-    fontSize: 13,
+    minWidth: 0,
+    width: "100%",
+    fontSize: 16,
     color: Colors.light.text,
     fontWeight: "600" as const,
     textAlign: "center",
-    paddingVertical: 6,
-    paddingHorizontal: 4,
-    minHeight: 32,
+    height: 42,
   },
   costInput: {
-    backgroundColor: Colors.light.backgroundTertiary,
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 44,
+    height: 44,
+    backgroundColor: Colors.light.card,
     borderRadius: 12,
-    paddingVertical: 6,
-    paddingHorizontal: 4,
-    minHeight: 32,
     borderWidth: 1,
+    borderColor: Colors.light.border,
   },
   modeToggle: {
-    paddingHorizontal: 4,
-    paddingVertical: 2,
+    paddingHorizontal: 10,
     borderLeftWidth: 1,
     borderLeftColor: Colors.light.border,
-    minHeight: 28,
+    alignSelf: "stretch",
     justifyContent: "center",
   },
   modeToggleText: {
@@ -1487,12 +1492,14 @@ const styles = StyleSheet.create({
     color: Colors.light.primary,
   },
   ingTypeCol: {
+    width: 48,
     alignItems: "center",
+    gap: 4,
   },
   typeBadge: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     backgroundColor: Colors.light.backgroundTertiary,
     alignItems: "center",
     justifyContent: "center",
@@ -1515,7 +1522,8 @@ const styles = StyleSheet.create({
     color: Colors.light.water,
   },
   ingDeleteBtn: {
-    height: 28,
+    width: 44,
+    height: 44,
     alignItems: "center",
     justifyContent: "center",
   },
