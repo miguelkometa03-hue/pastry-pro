@@ -1,0 +1,42 @@
+name: APK de Android
+
+on:
+  push:
+    branches: [main]
+    paths: ["expo/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: expo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: npm install --legacy-peer-deps
+      - run: npx expo prebuild --platform android --no-install
+      - name: Numerar la versión
+        run: sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" android/app/build.gradle
+      - name: Compilar APK
+        run: cd android && ./gradlew assembleRelease --no-daemon
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Pastry-Pro.apk
+          gh release create "v1.0.${{ github.run_number }}" Pastry-Pro.apk \
+            --target "${{ github.sha }}" \
+            --title "Pastry-Pro 1.0.${{ github.run_number }}" \
+            --notes "APK para Android. Descarga Pastry-Pro.apk y ábrelo en tu celular." \
+            --latest

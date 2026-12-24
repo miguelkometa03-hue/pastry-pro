@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Leche y Miel",
+    "name": "Pastry-Pro",
     "slug": "4nwlv1q8lfeqlnesxvd9w",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -22,12 +22,12 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "app.rork.4nwlv1q8lfeqlnesxvd9w"
+      "package": "com.pastrypro.app"
     },
     "web": {
       "favicon": "./assets/images/favicon.png",
-      "name": "Leche y Miel",
-      "shortName": "LecheyMiel",
+      "name": "Pastry-Pro",
+      "shortName": "Pastry-Pro",
       "description": "Herramienta profesional de formulación para panaderos y pasteleros",
       "lang": "es",
       "themeColor": "#F6F5F3",
