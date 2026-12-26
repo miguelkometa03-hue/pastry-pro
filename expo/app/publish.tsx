@@ -1,10 +1,11 @@
-import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, Linking, Share } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, Share } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Stack, useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import Colors from "@/constants/colors";
 import useAppStore from "@/store/useAppStore";
-import { REPO, type LibraryRecipe } from "@/utils/library";
+import type { LibraryRecipe } from "@/utils/library";
+import { explain, supabase, useAccount } from "@/utils/cloud";
 import { saveTextFile } from "@/utils/files";
 import { showAlert } from "@/utils/alert";
 
@@ -15,6 +16,8 @@ export default function PublishScreen() {
   const [id, setId] = useState<string | null>(params.id ?? null);
   const [author, setAuthor] = useState(userProfile.businessName || (userProfile.name === "Panadero" ? "" : userProfile.name));
   const [mine, setMine] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const signedIn = useAccount((s) => s.email !== null);
 
   const build = (): LibraryRecipe | null => {
     const f = formulas.find((x) => x.id === id);
@@ -36,13 +39,16 @@ export default function PublishScreen() {
     };
   };
 
-  const sendOnline = () => {
+  const sendOnline = async () => {
+    if (!signedIn) return router.push("/account" as never);
     const recipe = build();
-    if (!recipe) return;
-    const body = "Envío esta receta para la biblioteca. Es mía o tengo permiso para publicarla.\n\n```json\n" + JSON.stringify(recipe) + "\n```";
-    const url = `${REPO}/issues/new?title=${encodeURIComponent(`Receta: ${recipe.name}`)}&body=${encodeURIComponent(body)}`;
-    if (url.length > 7500) return showAlert("Receta muy larga", "Usa «Enviar como archivo».");
-    void Linking.openURL(url);
+    if (!recipe || busy) return;
+    setBusy(true);
+    const { error } = await supabase.from("library_recipes").insert({ recipe });
+    setBusy(false);
+    if (error) return showAlert("No se pudo enviar", explain(error));
+    setMine(false);
+    showAlert("Receta enviada", "Aparecerá en la biblioteca cuando se apruebe.");
   };
 
   const sendFile = async () => {
@@ -76,8 +82,8 @@ export default function PublishScreen() {
         <TouchableOpacity onPress={() => setMine(!mine)} testID="publish-mine">
           <Text style={styles.text}>{mine ? "☑" : "☐"} La receta es mía o tengo permiso para publicarla.</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={sendOnline} testID="publish-online">
-          <Text style={styles.buttonText}>Enviar (requiere cuenta de GitHub)</Text>
+        <TouchableOpacity style={styles.button} onPress={() => void sendOnline()} testID="publish-online">
+          <Text style={styles.buttonText}>{signedIn ? "Enviar a revisión" : "Entrar para enviar"}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.outline} onPress={() => void sendFile()}>
           <Text style={styles.link}>Enviar como archivo</Text>

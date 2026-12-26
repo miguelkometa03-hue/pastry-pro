@@ -16,8 +16,7 @@ import {
   Lock,
 } from "lucide-react-native";
 import { useRouter, Stack } from "expo-router";
-import { impactAsync, notificationAsync } from "@/utils/haptics";
-import { showAlert } from "@/utils/alert";
+import { impactAsync } from "@/utils/haptics";
 
 import Colors from "@/constants/colors";
 import useAppStore from "@/store/useAppStore";
@@ -26,46 +25,13 @@ import type { SubscriptionTier } from "@/types";
 
 export default function SubscriptionScreen() {
   const router = useRouter();
-  const { subscription, setSubscription } = useAppStore();
+  const { subscription } = useAppStore();
 
   const handleSelectPlan = useCallback((tier: SubscriptionTier) => {
-    if (tier === subscription) return;
+    if (tier === "free") return;
     void impactAsync("Medium");
-
-    if (tier === "free") {
-      showAlert(
-        "Cambiar a Básico",
-        "¿Estás seguro de que deseas cambiar al plan gratuito? Perderás acceso a funciones premium.",
-        [
-          { text: "Cancelar", style: "cancel" },
-          {
-            text: "Confirmar",
-            onPress: () => {
-              setSubscription(tier);
-              void notificationAsync("Success");
-            },
-          },
-        ]
-      );
-      return;
-    }
-
-    showAlert(
-      `Activar Plan ${getTierLabel(tier)}`,
-      "En una versión futura se habilitará el pago real. Por ahora puedes explorar las funciones.",
-      [
-        { text: "Cancelar", style: "cancel" },
-        {
-          text: "Activar demo",
-          onPress: () => {
-            setSubscription(tier);
-            void notificationAsync("Success");
-            showAlert("Plan activado", `Ahora tienes acceso al plan ${getTierLabel(tier)}`);
-          },
-        },
-      ]
-    );
-  }, [subscription, setSubscription]);
+    router.push("/account" as never);
+  }, [router]);
 
   const getTierIcon = (tier: SubscriptionTier) => {
     switch (tier) {
@@ -166,10 +132,10 @@ export default function SubscriptionScreen() {
                   ))}
                 </View>
 
-                {!isActive && (
+                {!isActive && plan.tier !== "free" && (
                   <View style={[styles.selectBtn, { backgroundColor: tierColor }]}>
                     <Text style={styles.selectBtnText}>
-                      {plan.tier === "free" ? "Cambiar a Básico" : `Activar ${plan.name}`}
+                      Probar o activar con mi cuenta
                     </Text>
                   </View>
                 )}
@@ -178,7 +144,7 @@ export default function SubscriptionScreen() {
           })}
 
           <Text style={styles.disclaimer}>
-            Los planes de pago se habilitarán próximamente. Por ahora puedes explorar todas las funciones en modo demo.
+            Por ahora no se cobra: cada cuenta tiene 10 días de prueba y luego puede activar Pro con un código.
           </Text>
 
           <View style={{ height: 40 }} />

@@ -7,6 +7,7 @@ import { StatusBar } from "expo-status-bar";
 
 import Colors from "@/constants/colors";
 import { AlertProvider } from "@/utils/alert";
+import { watchAccount } from "@/utils/cloud";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -91,6 +92,8 @@ function RootLayoutNav() {
 }
 
 export default function RootLayout() {
+  useEffect(() => watchAccount(), []);
+
   useEffect(() => {
     void (async () => {
       await SplashScreen.hideAsync();

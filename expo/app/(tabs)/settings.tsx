@@ -91,6 +91,14 @@ export default function SettingsScreen() {
           <ChevronRight size={18} color={Colors.light.textMuted} />
         </TouchableOpacity>
 
+        <TouchableOpacity style={styles.subscriptionCard} onPress={() => router.push("/account" as never)} activeOpacity={0.7} testID="open-account">
+          <View>
+            <Text style={styles.subscriptionTitle}>Mi cuenta</Text>
+            <Text style={styles.subscriptionSub}>Entrar, activar código y copia de recetas</Text>
+          </View>
+          <ChevronRight size={18} color={Colors.light.textMuted} />
+        </TouchableOpacity>
+
         <TouchableOpacity
           style={styles.subscriptionCard}
           onPress={() => router.push("/subscription" as never)}

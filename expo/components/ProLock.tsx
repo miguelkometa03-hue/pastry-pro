@@ -1,12 +1,15 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Lock } from "lucide-react-native";
 import Colors from "@/constants/colors";
+import { useRouter } from "expo-router";
 import useAppStore from "@/store/useAppStore";
+import { useAccount } from "@/utils/cloud";
 
 export const useIsPro = () => useAppStore((s) => s.subscription !== "free");
 
 export default function ProLock({ title, text }: { title: string; text: string }) {
-  const setSubscription = useAppStore((s) => s.setSubscription);
+  const router = useRouter();
+  const signedIn = useAccount((s) => s.email !== null);
   return (
     <View style={styles.card}>
       <View style={styles.row}>
@@ -14,8 +17,8 @@ export default function ProLock({ title, text }: { title: string; text: string }
         <Text style={styles.title}>{title} · Pro</Text>
       </View>
       <Text style={styles.text}>{text}</Text>
-      <TouchableOpacity style={styles.button} onPress={() => setSubscription("pro")} testID="activate-pro">
-        <Text style={styles.buttonText}>Activar Pro de prueba (gratis)</Text>
+      <TouchableOpacity style={styles.button} onPress={() => router.push("/account" as never)} testID="activate-pro">
+        <Text style={styles.buttonText}>{signedIn ? "Activar con un código" : "Crear cuenta y probar 10 días"}</Text>
       </TouchableOpacity>
     </View>
   );

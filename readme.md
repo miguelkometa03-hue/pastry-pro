@@ -30,7 +30,20 @@ La imagen muestra una respuesta de prueba. Para usarla necesitas tu propia clave
 
 ## Biblioteca de recetas
 
-La app trae recetas públicas que se pueden guardar en tus fórmulas. Las recetas que envían los usuarios llegan como *issues*; para aprobar una, pega su bloque JSON dentro de la lista en `expo/public/biblioteca.json` y sube el cambio a `main`.
+La app trae recetas públicas que se pueden guardar en tus fórmulas. Los usuarios con cuenta envían las suyas y aparecen cuando las apruebas.
+
+## Cuentas y planes
+
+Las cuentas usan Supabase (`supabase/esquema.sql`). Cada cuenta nueva tiene 10 días de Pro. En el **SQL Editor** de Supabase:
+
+```sql
+select public.activar_plan('correo@ejemplo.com', 30);
+insert into public.activation_codes (code, days, max_uses) values ('PANADERO30', 30, 20);
+select id, recipe->>'name' from public.library_recipes where status = 'pending';
+update public.library_recipes set status = 'approved' where id = 'PEGA-EL-ID';
+```
+
+Los códigos se escriben en mayúsculas.
 
 ## Planes
 
