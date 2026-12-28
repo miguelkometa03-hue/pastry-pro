@@ -73,7 +73,12 @@ const MESSAGES: Record<string, string> = {
 export function explain(error: unknown) {
   const message = (error as { message?: string })?.message ?? "";
   if (/fetch|network/i.test(message)) return "Sin conexión. Intenta de nuevo.";
-  return MESSAGES[message] ?? (message || "Algo salió mal.");
+  const wait = message.match(/after (\d+) seconds/);
+  if (wait) return `Espera ${wait[1]} segundos y vuelve a intentarlo.`;
+  if (/rate limit/i.test(message)) return "Se hicieron demasiados intentos. Prueba más tarde.";
+  if (MESSAGES[message]) return MESSAGES[message];
+  // Los avisos propios ya están en español; los del servidor llegan en inglés.
+  return /^(Escribe|Código|Ya usaste|El código|Inicia)/.test(message) ? message : "Algo salió mal. Intenta de nuevo.";
 }
 
 export async function backupFormulas() {

@@ -24,6 +24,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import ProLock, { useIsPro } from "@/components/ProLock";
 import IngredientCatalog from "@/components/IngredientCatalog";
+import FichaFields, { EMPTY_FICHA } from "@/components/FichaFields";
 import {
   BookOpen,
   Wheat,
@@ -84,6 +85,7 @@ export default function CalculatorScreen() {
   const [pieces, setPieces] = useState(labDraft?.pieces ?? "10");
   const [weightPerPiece, setWeightPerPiece] = useState(labDraft?.weightPerPiece ?? "250");
   const [steps, setSteps] = useState<ProcessStep[]>(labDraft?.steps ?? []);
+  const [ficha, setFicha] = useState(labDraft?.ficha ?? EMPTY_FICHA);
   const [showSteps, setShowSteps] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
   const [editingFormulaId, setEditingFormulaId] = useState<string | null>(labDraft?.editingFormulaId ?? null);
@@ -171,6 +173,7 @@ export default function CalculatorScreen() {
     setPieces(String(formula.pieces));
     setWeightPerPiece(String(formula.weightPerPiece));
     setSteps(formula.steps.map((s) => ({ ...s })));
+    setFicha({ description: formula.description ?? "", notes: formula.notes ?? "", allergens: formula.allergens ?? [] });
     setLabCosts({
       labor: String(formula.labor || ""),
       utilities: String(formula.utilities || ""),
@@ -201,6 +204,7 @@ export default function CalculatorScreen() {
         pieces,
         weightPerPiece,
         steps,
+        ficha,
         editingFormulaId,
         timestamp: Date.now(),
       });
@@ -233,7 +237,7 @@ export default function CalculatorScreen() {
         saveDraft();
       };
     }
-  }, [formulaName, area, ingredients, pieces, weightPerPiece, steps, editingFormulaId, setLabDraft]);
+  }, [formulaName, area, ingredients, pieces, weightPerPiece, steps, ficha, editingFormulaId, setLabDraft]);
 
   useEffect(() => {
     if (result.totalWeight > 0) {
@@ -256,6 +260,7 @@ export default function CalculatorScreen() {
     }
     setFormulaName("");
     setSteps([]);
+    setFicha(EMPTY_FICHA);
     setShowSteps(false);
     setEditingFormulaId(null);
     setBakingLossEnabled(false);
@@ -388,6 +393,7 @@ export default function CalculatorScreen() {
     setBakingLossEnabled(false);
     setBakingLossPercent("15");
     setSteps([]);
+    setFicha(EMPTY_FICHA);
     setShowSteps(false);
     setLabDraft(null);
   }, [area, setLabDraft]);
@@ -424,6 +430,7 @@ export default function CalculatorScreen() {
         area,
         ingredients: savedIngredients,
         steps,
+        ...ficha,
         pieces: piecesNum,
         weightPerPiece: weightNum,
         hydration: result.hydration,
@@ -444,9 +451,9 @@ export default function CalculatorScreen() {
         id: `formula-${Date.now()}`,
         name: formulaName.trim(),
         area,
-        description: "",
         ingredients: savedIngredients,
         steps,
+        ...ficha,
         pieces: piecesNum,
         weightPerPiece: weightNum,
         hydration: result.hydration,
@@ -471,7 +478,7 @@ export default function CalculatorScreen() {
     }
 
     setSaveMessage(`✓ "${formulaName.trim()}" guardada. Está en la pestaña Fórmulas.`);
-  }, [formulaName, ingredients, result, area, steps, piecesNum, weightNum, addFormula, updateFormula, editingFormulaId, pricedIngredients, batchCost, unitCost, marginNum, laborNum, utilitiesNum, packagingNum, salePriceNum]);
+  }, [formulaName, ingredients, result, area, steps, piecesNum, weightNum, addFormula, updateFormula, editingFormulaId, pricedIngredients, batchCost, unitCost, marginNum, laborNum, utilitiesNum, packagingNum, salePriceNum, ficha]);
 
   const handleLoadTemplate = useCallback((template: PrebuiltFormula) => {
     void impactAsync("Medium");
@@ -492,6 +499,7 @@ export default function CalculatorScreen() {
       }))
     );
     setLabCosts({ salePrice: "" });
+    setFicha(EMPTY_FICHA);
     setSteps(
       template.steps.map((s, idx) => ({
         id: `step-${Date.now()}-${idx}`,
@@ -1314,6 +1322,8 @@ export default function CalculatorScreen() {
               )}
             </View>
           )}
+
+          <FichaFields value={ficha} onChange={setFicha} ingredientNames={ingredients.map((i) => i.name)} />
 
           <TouchableOpacity
             style={styles.saveButton}

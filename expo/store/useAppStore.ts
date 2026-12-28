@@ -27,6 +27,7 @@ export interface LabDraft {
   pieces: string;
   weightPerPiece: string;
   steps: ProcessStep[];
+  ficha?: { description: string; notes: string; allergens: string[] };
   editingFormulaId: string | null;
   timestamp: number;
 }
